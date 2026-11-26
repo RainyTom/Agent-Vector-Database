@@ -1,0 +1,8 @@
+data/
+*.hdf5
+*.npy
+*.fvecs
+*.ivecs
+__pycache__/
+*.pyc
+.DS_Store
