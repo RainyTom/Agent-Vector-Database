@@ -136,7 +136,8 @@ def run(args):
         paths = io.load_wiki_paths(DATA / "WIKI-Dir/dbpedia_dir_2m_corpus_paths.json")
         gt = io.load_wiki_gt(DATA / "WIKI-Dir/dbpedia_dir_2m_groundtruth.tsv")
         wl = wiki_workloads(paths, gt)
-        qvecs = io.read_query_fvecs(DATA / "WIKI-Dir/dbpedia_dir_2m_query_vectors.fvecs")
+        qpath = Path(args.query_vectors) if args.query_vectors else DATA / "WIKI-Dir/dbpedia_dir_2m_query_vectors.fvecs"
+        qvecs = io.read_query_fvecs(qpath)
         entries = [(i, str(p)) for i, p in enumerate(paths)]
         entry_ns = {"uri": entries}
         ns_of_mode = {m: "uri" for m in wl}
@@ -235,6 +236,7 @@ def main():
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--vectors", action="store_true")
     ap.add_argument("--cosine", action="store_true")
+    ap.add_argument("--query-vectors", default="")
     ap.add_argument("--check-sets", action="store_true", default=True)
     args = ap.parse_args()
     run(args)
