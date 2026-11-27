@@ -1,0 +1,17 @@
+dataset,mode,design,n,cand_mean,res_mean_us,res_p99,search_mean_ms,e2e_mean_ms,e2e_p50_ms,e2e_p99_ms
+arxiv,cat-non-recursive,ov,1000,59911,0.047,0.19,14.07,14.12,0.02,50.35
+arxiv,cat-non-recursive,pe-offline,1000,59911,0.047,0.183,14.07,14.12,0.02,50.39
+arxiv,cat-non-recursive,pe-offline-paper,1000,37022,0.194,2.446,14.07,14.26,0.03,52.31
+arxiv,cat-non-recursive,pe-online,1000,59911,0.047,0.192,14.07,14.12,0.02,50.34
+arxiv,cat-recursive,ov,1000,615955,1.232,3.177,58.29,59.52,53.05,113.07
+arxiv,cat-recursive,pe-offline,1000,615955,0.131,0.261,58.29,58.42,52.55,110.53
+arxiv,cat-recursive,pe-offline-paper,1000,615955,0.13,0.279,58.29,58.42,52.56,110.53
+arxiv,cat-recursive,pe-online,1000,615955,1.173,2.97,58.29,59.47,53.13,112.83
+arxiv,time-non-recursive,ov,501,5573,0.003,0.015,2.33,2.33,0.0,10.14
+arxiv,time-non-recursive,pe-offline,501,5573,0.002,0.008,2.33,2.33,0.0,10.13
+arxiv,time-non-recursive,pe-offline-paper,501,5573,0.003,0.011,2.33,2.33,0.0,10.14
+arxiv,time-non-recursive,pe-online,501,5573,0.002,0.011,2.33,2.33,0.0,10.14
+arxiv,time-recursive,ov,501,79852,0.035,0.116,21.22,21.26,14.78,45.73
+arxiv,time-recursive,pe-offline,501,79852,0.012,0.034,21.22,21.24,14.73,45.71
+arxiv,time-recursive,pe-offline-paper,501,79852,0.012,0.03,21.22,21.24,14.73,45.71
+arxiv,time-recursive,pe-online,501,79852,0.036,0.105,21.22,21.26,14.8,45.73

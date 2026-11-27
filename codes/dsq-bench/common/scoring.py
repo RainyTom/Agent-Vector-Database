@@ -72,7 +72,7 @@ class BruteForceScorer:
                     idx = torch.from_numpy(c).to(_DEV)
                     mask[idx] = scores[idx]
                     vals, pos = torch.topk(mask, k2)
-                    return c[pos.cpu().numpy()], vals.cpu().numpy()
+                    return pos.cpu().numpy(), vals.cpu().numpy()
                 idx = torch.from_numpy(c).to(_DEV)
                 sub = self.mat.index_select(0, idx)  # (m, d) fp16
                 scores = sub @ qv.half()  # fp32 accumulate

@@ -1,0 +1,9 @@
+dataset,mode,design,n,cand_mean,res_mean_us,res_p99,search_mean_ms,e2e_mean_ms,e2e_p50_ms,e2e_p99_ms
+wiki,derived,ov,912,821431,176.63,442.604,44.7,221.33,0.73,549.74
+wiki,derived,pe-offline,912,821431,0.044,0.129,44.7,44.75,0.71,112.26
+wiki,derived,pe-offline-paper,912,821431,0.057,0.137,44.7,44.76,0.74,112.26
+wiki,derived,pe-online,912,821431,245.646,616.794,44.7,290.35,0.72,726.2
+wiki,paper-depths,ov,308,11763,2.827,99.756,1.27,4.1,0.46,128.72
+wiki,paper-depths,pe-offline,308,11763,0.009,0.071,1.27,1.28,0.46,29.04
+wiki,paper-depths,pe-offline-paper,308,11763,0.013,0.091,1.27,1.29,0.46,29.02
+wiki,paper-depths,pe-online,308,11763,3.887,143.792,1.27,5.16,0.46,172.76
