@@ -206,6 +206,25 @@ def run(args):
         w.writeheader()
         w.writerows(rows)
     print(f"set_equal={set_equal} rows={len(rows)} -> {out_csv}", flush=True)
+    agg: dict[tuple, dict[str, list[float]]] = defaultdict(lambda: defaultdict(list))
+    for r in rows:
+        a = agg[(r["dataset"], r["mode"], r["design"])]
+        a["t_resolve_us"].append(float(r["t_resolve_us"]))
+        a["t_search_us"].append(float(r["t_search_us"]))
+        a["n_candidates"].append(int(r["n_candidates"]))
+    sum_csv = OUT / f"dsq_{args.dataset}_summary.csv"
+    with open(sum_csv, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["dataset", "mode", "design", "n_queries", "cand_mean",
+                    "res_mean_us", "res_p50", "res_p99", "res_max",
+                    "search_mean_us", "search_p99", "search_max"])
+        for (ds, mode, design), a in sorted(agg.items()):
+            r1, r2, c = sorted(a["t_resolve_us"]), sorted(a["t_search_us"]), a["n_candidates"]
+            w.writerow([ds, mode, design, len(c), round(sum(c) / len(c), 1),
+                        round(sum(r1) / len(r1), 2), round(r1[len(r1) // 2], 2),
+                        round(r1[int(len(r1) * .99)], 2), round(r1[-1], 2),
+                        round(sum(r2) / len(r2), 2), round(r2[int(len(r2) * .99)], 2), round(r2[-1], 2)])
+    print(f"summary -> {sum_csv}", flush=True)
 
 
 def main():
