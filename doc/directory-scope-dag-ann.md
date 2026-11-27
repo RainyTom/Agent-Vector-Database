@@ -225,9 +225,63 @@ planner 的输入：$|S|$、$m$、深度、内聚度、churn、存储预算。�
 
 ---
 
+## 8. Range search 谱系：从 1D 段图到图谓词
+
+> 这一节补 range-filtered ANN 主线，不局限 iRangeGraph。数字与性质取自各文摘要/引言；未读全文的标"摘要级"，不当作实测。
+
+### 8.1 四条路线
+
+| 工作 | 谓词 | 索引结构 | 关键性质（摘要级） | 动态 |
+|---|---|---|---|---|
+| SeRF（SIGMOD'24） | 单属性全序范围 | segment graph | 把每区间一索引的 O(n²) 方案压到平均 O(n log n)，索引成本降 Ω(n) | 静态 |
+| iRangeGraph（2024） | 单/多属性范围 | elemental graphs | 空间 O(nd log n)，每对象每层一次；比理想专用索引慢 <2× | 静态 |
+| UNIFY（PVLDB'24） | 单属性范围 | SIG / HSIG | 任意段组合的 PG 是子图；HSIG hybrid 查询 O(log n) | 静态 |
+| ESG（2025） | 单属性范围 | elastic graphs | 子范围降到 ≤2，去掉 O(log n) 查询开销；1.5–6× | 静态 |
+| WoW（2025） | 单属性范围 | window graphs | 增量构建；建索引 4.9× 快、0.4–0.5× 大小 | 增量插入 |
+| Dynamic Segment Graph（PVLDB'25） | 单属性范围，流式 | dynamic segment graph | 插入期望 O(log \|D\|) 新边；压缩 O(\|D\|²) 的 HNSW 集合 | 动态 |
+| RNSG（PVLDB'26） | 单属性范围 | 单张 RRNG | 单调可搜索 + 结构遗传；单图、紧凑 | 静态 |
+| DIGRA（SIGMOD'25） | 单属性范围 | 动态多叉树 + 局部 ANNS | 查询/更新/构建/质量折中；lazy weight 更新 | 动态 |
+| KHI（2026） | 多属性范围 | 属性划分树 + 节点 HNSW | skew-aware split，树高 O(log n) | 静态 |
+| RaG-Tree（2026） | 多属性范围 | R-tree + partition-aware HNSW | 利用属性相关性与属性-向量相关性 | 静态 |
+| Grant（2026） | 多属性范围 | 框架，任意 ANNS | 亚线性搜索时间；不依赖历史 workload | 静态 |
+| DLH（2026） | 图距离范围（≤d） | distance-aware labeling + Bloom | 吞吐 +70.3%，recall >98.5% | 静态 |
+| EMA（2026） | 混合数值/类别 | 图 + 边 Markers | 吞吐 1.2–28×；更新后 ~98% | 动态 |
+
+四条路线：
+
+- **A. 段分解**（SeRF / iRangeGraph / UNIFY / ESG / WoW / Dynamic Segment Graph）：任意范围拆成 $O(\log n)$ 个 canonical 段，每段一个图；查询在子图上搜索再合并。优点是不为每个范围建索引；代价是层复制与查询合并。
+- **B. 单张 range-aware 图**（RNSG / DIGRA）：让一张图的任意范围诱导子图都可用，避免多份索引。RNSG 用"结构遗传"证明子图仍是 RRNG；DIGRA 用动态多叉树 + lazy weight 支持更新。
+- **C. 属性空间划分 + 局部图**（KHI / RaG-Tree / Grant）：多属性范围；树负责属性剪枝，节点挂 HNSW/局部图。Grant 是框架层，不绑定具体 ANNS。
+- **D. 图谓词与通用过滤**（DLH / EMA / Filtered-DiskANN / ACORN）：DLH 把谓词变成"过滤图上距离 ≤d"；EMA 支持混合属性 + 动态更新；Filtered-DiskANN/ACORN 是标签/任意谓词基线。
+
+### 8.2 对目录 scope 的含义
+
+1. **A/B 都建立在属性的全序上**（SeRF 摘要明确写 "domain has a total order"）。目录 scope 是偏序。DFS 线性化能把子树变成区间，但索引层级随之变成命名空间树：子树 = 1 个节点，不是 $O(\log n)$ 个 canonical 段；A 类的层复制在层级索引里变成树深 $t$ 的层数。§4.1 的拷贝成本就是这条路的账。
+2. **最值得迁移的是"任意 scope = 若干 canonical 节点的并"与"单图/子图"**。SIG/HSIG 的"任意段组合是子图"、RRNG 的"结构遗传"，对应目录 scope 的"任意 reachability scope 是 tree-cover 的 $m$ 段/子图"。但它们的范围由标量定义；reachability 版本没有现成证明 `[推断]`。
+3. **动态工作的更新模型不同**。DIGRA / Dynamic Segment Graph / WoW / EMA 更新的是向量插入或属性值；目录链接变更改的是整棵子树的 reachability。期望 $O(\log |D|)$ 新边的界不能直接搬到 relink；relink 的代价是祖先集大小（§1/§4.1）。这是一个独立问题。
+4. **多属性划分最接近"多个 scope"**，但那是合取（range ∧ range）；目录 scope 是析取（subtree ∪ subtree）。树本身编码了属性相关性，KHI/RaG-Tree 的划分树对目录场景的增量有限；缺的是每节点局部 ANN 与别名节点的合并/去重。
+5. **DLH 是最近的图谓词基线**：距离 ≤d vs 无界 reachability；标签是距离感知的，不是区间/可达性标签；静态图假设也要改。可以用来做 DAG scope 的对照，但不是直接解。
+
+结论：range search 提供了成熟工具箱（段分解、单图子图、动态更新、多属性划分），但目录 scope 需要**偏序索引**；可借的是"canonical 节点并集"与"单图/子图"，不能借的是全序假设与数值段树。
+
+---
+
 ## 参考
 
 - Wang et al., *Directory-Aware Query and Maintenance in Vector Databases*, arXiv:2606.16903；本仓 `paper/2606.16903.md`、`doc/triehi-report.md`。
 - Kim, Choe, *RACORN: Robust Predicate-Agnostic Filtered Vector Search under Extreme Selectivity*, arXiv:2607.00768（表 I：$s=0.1\%$ 时 ACORN-1 100% 查询不足 $k$）。
-- iRangeGraph, arXiv:2409.02571（range-filtered ANN）。
-- SeRF / DIGRA / Filtered-DiskANN：range/label-filtered ANN 家族，本文只作类别引用，不比较数字。
+- iRangeGraph, arXiv:2409.02571（range-filtered ANN；空间 $O(nd\log n)$）。
+- SeRF, SIGMOD 2024, DOI 10.1145/3639324。
+- UNIFY, PVLDB 2024, DOI 10.14778/3717755.3717770；arXiv:2412.02448。
+- ESG, arXiv:2504.04018。
+- WoW, arXiv:2508.18617。
+- DIGRA, SIGMOD 2025, DOI 10.1145/3725399。
+- Dynamic Range-Filtering ANN（dynamic segment graph），PVLDB 2025, DOI 10.14778/3748191.3748193。
+- RNSG, PVLDB 2026, DOI 10.14778/3828612.3828636；arXiv:2603.12913。
+- Window Filters, arXiv:2402.00943。
+- KHI, arXiv:2602.15488。
+- RaG-Tree, arXiv:2608.01255。
+- Grant, arXiv:2610.11563。
+- DLH, arXiv:2607.00727。
+- EMA, arXiv:2606.00734。
+- Filtered-DiskANN, WWW 2023, DOI 10.1145/3543507.3583552。
