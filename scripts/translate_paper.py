@@ -229,7 +229,7 @@ def main() -> int:
     pdf = args.pdf
     slug = pdf.stem
     root = pdf.parent.parent  # 11-papers-pdf/
-    build = root / ".build" / args.domain
+    build = Path(tempfile.gettempdir()) / "papers-cn" / args.domain
     build.mkdir(parents=True, exist_ok=True)
     cn_md = build / f"{slug}-cn.md"
     cn_pdf = pdf.parent / f"{slug}-cn.pdf"
@@ -247,6 +247,8 @@ def main() -> int:
         md = "\n\n".join(t for t, _ in blocks)
     else:
         md = translate(blocks, args.server)
+    md = re.sub(r"[\x00-\x08\x0b-\x1f\x7f]", "", md)
+    md = md.replace("\\n", " ")  # literal backslash-n breaks pandoc's TeX escape
     cn_md.write_text(
         f"# {title}（中文译本）\n\n> 由 Index-Translate-2B 自动翻译；公式/表格可能失真，以原文为准。\n\n{md}\n",
         encoding="utf-8",
