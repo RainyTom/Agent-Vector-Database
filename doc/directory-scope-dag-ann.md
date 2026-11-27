@@ -264,6 +264,8 @@ planner 的输入：$|S|$、$m$、深度、内聚度、churn、存储预算。�
 
 结论：range search 提供了成熟工具箱（段分解、单图子图、动态更新、多属性划分），但目录 scope 需要**偏序索引**；可借的是"canonical 节点并集"与"单图/子图"，不能借的是全序假设与数值段树。
 
+RBAC/属性过滤/邻居选择的详细调研见 `doc/rbac-attribute-and-neighbor-selection.md`。
+
 ---
 
 ## 参考
