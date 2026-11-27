@@ -47,19 +47,37 @@ class BruteForceScorer:
             self.mat = None  # numpy path scores on demand from memmap
             self.mm = read_fvecs(p)
         self.torch = torch
+        self.row_norm = None
+        if normalize and self.mat is not None:
+            norms = []
+            with torch.no_grad():
+                for lo in range(0, self.n, 500_000):
+                    chunk = self.mat[lo:lo + 500_000].float()
+                    norms.append(chunk.pow(2).sum(1).sqrt())
+                self.row_norm = torch.cat(norms)
 
     def topk(self, q: np.ndarray, candidates: np.ndarray, k: int) -> tuple[np.ndarray, np.ndarray]:
         """Return (top-k candidate ids sorted by score desc, scores)."""
         c = np.sort(candidates.astype(np.int64))
         if self.mat is not None:
             with torch.no_grad():
+                qv = torch.from_numpy(q.astype(np.float32)).to(_DEV)
+                k2 = min(k, c.shape[0])
+                # Large scopes: full-matrix matmul beats a scattered gather of >1GB.
+                if c.shape[0] * 20 >= self.n:
+                    scores = (self.mat @ qv.half()).float()
+                    if self.normalize:
+                        scores = scores / (self.row_norm * qv.norm() + 1e-9)
+                    mask = torch.full_like(scores, float("-inf"))
+                    idx = torch.from_numpy(c).to(_DEV)
+                    mask[idx] = scores[idx]
+                    vals, pos = torch.topk(mask, k2)
+                    return c[pos.cpu().numpy()], vals.cpu().numpy()
                 idx = torch.from_numpy(c).to(_DEV)
                 sub = self.mat.index_select(0, idx)  # (m, d) fp16
-                qv = torch.from_numpy(q.astype(np.float32)).to(_DEV)
-                scores = sub @ qv  # fp32 accumulate
+                scores = sub @ qv.half()  # fp32 accumulate
                 if self.normalize:
-                    scores = scores / (sub.float().norm(dim=1) * qv.norm() + 1e-9)
-                k2 = min(k, c.shape[0])
+                    scores = scores / (self.row_norm[idx] * qv.norm() + 1e-9)
                 vals, pos = torch.topk(scores.float(), k2)
                 order = pos.cpu().numpy()
                 return c[order], vals.cpu().numpy()
