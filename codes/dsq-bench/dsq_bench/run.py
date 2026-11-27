@@ -106,14 +106,14 @@ def arxiv_workloads(subj: np.ndarray, timep: np.ndarray, constraints_cat, constr
 
 def run(args):
     t0 = time.perf_counter()
-    vec_corpus = DATA / "dir-vector-dataset" / (
-        "ARXIV-Dir/arxiv_corpus_vectors.fvecs" if args.dataset == "arxiv"
-        else "WIKI-Dir/dbpedia_dir_2m_corpus_vectors.fvecs"
+    vec_corpus = DATA / ("ARXIV-Dir" if args.dataset == "arxiv" else "WIKI-Dir") / (
+        "arxiv_corpus_vectors.fvecs" if args.dataset == "arxiv"
+        else "dbpedia_dir_2m_corpus_vectors.fvecs"
     )
     has_vectors = vec_corpus.exists() and vec_corpus.stat().st_size > 100 * 1024 * 1024
     scorer = None
     if has_vectors and args.vectors:
-        scorer = BruteForceScorer(vec_corpus)
+        scorer = BruteForceScorer(vec_corpus, normalize=args.cosine)
 
     if args.dataset == "arxiv":
         subj, timep = io.load_arxiv_meta(DATA / "ARXIV-Dir/arxiv_corpus_metadata.json")
@@ -234,6 +234,7 @@ def main():
     ap.add_argument("--modes", default="all")
     ap.add_argument("--k", type=int, default=10)
     ap.add_argument("--vectors", action="store_true")
+    ap.add_argument("--cosine", action="store_true")
     ap.add_argument("--check-sets", action="store_true", default=True)
     args = ap.parse_args()
     run(args)

@@ -31,13 +31,14 @@ class BruteForceScorer:
     fit an 8GB GPU alongside the app).
     """
 
-    def __init__(self, corpus_path: str | Path):
+    def __init__(self, corpus_path: str | Path, normalize: bool = False):
         p = Path(corpus_path)
         from common.io import DIM, RECORD, read_fvecs
 
         n = p.stat().st_size // RECORD
         self.n = n
         self.dim = DIM
+        self.normalize = normalize
         if torch is not None and _DEV == "cuda":
             mm = read_fvecs(p)
             self.mat = torch.from_numpy(np.asarray(mm)).to(_DEV, dtype=torch.float16)
@@ -56,12 +57,16 @@ class BruteForceScorer:
                 sub = self.mat.index_select(0, idx)  # (m, d) fp16
                 qv = torch.from_numpy(q.astype(np.float32)).to(_DEV)
                 scores = sub @ qv  # fp32 accumulate
+                if self.normalize:
+                    scores = scores / (sub.float().norm(dim=1) * qv.norm() + 1e-9)
                 k2 = min(k, c.shape[0])
                 vals, pos = torch.topk(scores.float(), k2)
                 order = pos.cpu().numpy()
                 return c[order], vals.cpu().numpy()
         q = q.astype(np.float32)
         scores = self.mm[c] @ q
+        if self.normalize:
+            scores = scores / (np.linalg.norm(self.mm[c], axis=1) * np.linalg.norm(q) + 1e-9)
         k2 = min(k, c.shape[0])
         pos = np.argpartition(-scores, k2 - 1)[:k2]
         order = pos[np.argsort(-scores[pos])]
