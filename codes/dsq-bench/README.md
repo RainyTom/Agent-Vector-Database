@@ -43,6 +43,28 @@ GPU 用系统 Python 的 CUDA torch。
 查询受损（少 1.2 万–147 万候选，最坏归零）；正确实现必须保留 Local(v) posting。
 该结论直接支撑「多归属文件系统需要 scope 索引重新设计」的论文主张。
 
+## 数据完整性核验（2026-11-28，`scripts/verify_vectors.py`）
+
+| 项 | WIKI-Dir | ARXIV-Dir |
+|---|---|---|
+| 条目 | 1,941,679（论文 1.94M）✓ | 2,763,543（论文 2.76M）✓ |
+| 目录 | 363,467（论文同值）✓ | subject 159 / temporal 397（论文 168 / 432，疑为含内部/空节点口径） |
+| 语料 fvecs | 7,960,883,900B = N×4100 ✓；1024d；范数≈1 | 11,330,526,300B = N×4100 ✓；1024d；**范数≈16.8（未归一化）** |
+| query fvecs | 456×1024；范数 0.999 | 2×1000×1024；范数≈18–19（未归一化） |
+| query↔语料同空间 | **否**（到 GT 文档 cos≈随机；30 万语料最大 cos 0.11–0.14；bge-m3/mxbai/e5 重嵌文本 cos≈0） | 是（到 GT 文档 cos 0.853 vs 随机 0.392） |
+| GT 是否向量 top-k | 否（scope 内中位 rank 592,926/1.94M） | 否（100 条中 3 条进 top-100，中位 rank 3,641/14,294） |
+
+结论：
+1. **文件级完整性通过**：条数/字节数/维度/无截断全部与论文一致。
+2. WIKI 发布 query 向量不可用于检索；经授权仅重嵌 456 条 query 文本
+   （`scripts/embed_wiki_queries.py` → `dbpedia_dir_2m_query_vectors.bge-m3.fvecs`，
+   验证 cos(GT)=0.44–0.51 vs 随机 0.24–0.27），语料向量不改。
+3. 两个数据集的发布 GT 都不是“向量 top-k”，而是相关性标注；因此
+   recall 对发布 GT 无意义（实测 WIKI derived recall@10≈0.03）。召回改用
+   **自算 in-scope 暴力 top-k**；发布 GT 仅用于 scope 包含验证
+   （ARXIV cat 1000/1000、time 501/501）。
+4. 相似度统一用 cosine（WIKI 语料已归一化；ARXIV 需 normalize，`--cosine`）。
+
 ## 运行
 
 ```bash
