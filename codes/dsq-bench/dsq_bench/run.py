@@ -148,8 +148,8 @@ def run(args):
     rows = []
     set_equal = True
     for mode, queries in wl.items():
-        if args.modes != "all" and args.modes not in mode and (args.modes == "recursive" and mode.split("-")[-1] != "recursive"):
-            pass
+        if args.modes != "all" and args.modes not in mode:
+            continue
         ns = ns_of_mode[mode]
         for dname in designs:
             t0b = time.perf_counter()
@@ -167,7 +167,7 @@ def run(args):
                 t1 = time.perf_counter()
                 bm = resolver.resolve(anchor, depth)
                 t_res = (time.perf_counter() - t1) * 1e6
-                cands = np.fromiter(bm, dtype=np.int64, count=len(bm)) if len(bm) else np.zeros(0, np.int64)
+                cands = np.frombuffer(bm.to_array(), dtype=np.uint32).astype(np.int64) if len(bm) else np.zeros(0, np.int64)
                 if args.vectors and scorer is not None:
                     t2 = time.perf_counter()
                     top, _ = scorer.topk(tq, cands, args.k) if len(cands) else (np.zeros(0, np.int64), None)

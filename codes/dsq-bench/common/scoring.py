@@ -20,9 +20,6 @@ except Exception:  # pragma: no cover
     torch = None
     _DEV = "cpu"
 
-_MAT: dict[str, "object"] = {}
-
-
 class BruteForceScorer:
     """Inner-product brute-force scorer with a device-resident corpus matrix.
 
@@ -63,16 +60,6 @@ class BruteForceScorer:
             with torch.no_grad():
                 qv = torch.from_numpy(q.astype(np.float32)).to(_DEV)
                 k2 = min(k, c.shape[0])
-                # Large scopes: full-matrix matmul beats a scattered gather of >1GB.
-                if c.shape[0] * 20 >= self.n:
-                    scores = (self.mat @ qv.half()).float()
-                    if self.normalize:
-                        scores = scores / (self.row_norm * qv.norm() + 1e-9)
-                    mask = torch.full_like(scores, float("-inf"))
-                    idx = torch.from_numpy(c).to(_DEV)
-                    mask[idx] = scores[idx]
-                    vals, pos = torch.topk(mask, k2)
-                    return pos.cpu().numpy(), vals.cpu().numpy()
                 idx = torch.from_numpy(c).to(_DEV)
                 sub = self.mat.index_select(0, idx)  # (m, d) fp16
                 scores = sub @ qv.half()  # fp32 accumulate
