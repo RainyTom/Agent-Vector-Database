@@ -8,10 +8,14 @@ GPU 用系统 Python 的 CUDA torch。
 
 | 目录表示 | 实现 | 论文对应 |
 |---|---|---|
-| `ov`（OV-Baseline） | 精确路径 posting + trie DFS + 位图并集，镜像 `source_openviking/src/index/detail/scalar/bitmap_holder/dir_index.{h,cpp}` 与 `bitmap_field_group.h:131-168` | OpenViking 仓库实际版本（trie 形状的 PE-ONLINE） |
-| `pe-online` | 仅直接父 posting（路径字符串键）+ 排序键前缀区间枚举 | §III-A |
-| `pe-offline` | 每个祖先物化 Inc；递归一次读；非递归读 Local(v) | §III-B（修正版，见下） |
-| `pe-offline-paper` | 非递归用论文的差集 `Inc(v) − ⋃Inc(child)` | §III-B 原文 |
+| `ov` | 精确路径 posting + trie DFS + 位图并集，镜像 `dir_index.{h,cpp}` 与 `bitmap_field_group.h:131-168` | **PE-ONLINE 语义**（枚举结构换成 trie），不是 TRIEHI |
+| `pe-online` | 仅直接父 posting（路径字符串键）+ 排序键前缀区间枚举 | §III-A PE-ONLINE |
+| `pe-offline` | 节点级 `Inc(v)`（trie 节点）+ 非递归读 `Local(v)` | **TRIEHI 的存储/递归查询**；非递归为多归属修正（论文没有） |
+| `pe-offline-paper` | 同一节点级 `Inc(v)` + 论文差集 `Inc(p) − ⋃Inc(child)` | **TRIEHI 的非递归语义**（PE-OFFLINE 定义相同；DSQ 代价相同，差别在存储布局与 MOVE） |
+
+论文真正的 PE-OFFLINE（扁平 path-key 祖先 posting）未单独成臂：与 TRIEHI 的 DSQ 代价相同
+（一次查表 + c 次子查 + 差集），区别在存储（重复路径字符串、无拓扑共享）与 MOVE
+（重写子树 path key vs 重挂节点）。
 
 共享组件（保证公平）：
 - 语料/查询一律读发布方 `.fvecs`（`common/io.py: read_fvecs`），绕过 embedding；
