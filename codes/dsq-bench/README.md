@@ -17,6 +17,16 @@ GPU 用系统 Python 的 CUDA torch。
 （一次查表 + c 次子查 + 差集），区别在存储（重复路径字符串、无拓扑共享）与 MOVE
 （重写子树 path key vs 重挂节点）。
 
+**实现保真度**：本实验的 `ov` 把条目绑定在逻辑父目录键（论文 PE-ONLINE 模型）；
+仓库 benchmark 的 `resource_uri` 在路径末尾追加条目 id（`.../<path>/<id>`），
+因此其 posting 落在每个条目的叶子键上（每条 1 个 id），且后端 `_build_scope_filter`
+固定 `target_depth=-1`，只走递归；非递归 DSQ 不在该调用链上。
+故 `ov` 是代码语义的理想化复刻（同算法、不同 uri 布局），绝对解析延迟偏乐观。
+
+**位图分布**（WIKI，实测）：trie 节点 468,030 = 363,467 个"注册过精确路径"的目录 +
+104,563 个纯前缀节点；前者有位图，其中 70,358 个同时是内部节点（既有直接条目又有子目录）。
+所以"位图全在叶节点"不成立——位图挂在**有 posting 的节点**（代码里的 `is_leaf_` 指"有位图"，不是 trie 叶）。
+
 共享组件（保证公平）：
 - 语料/查询一律读发布方 `.fvecs`（`common/io.py: read_fvecs`），绕过 embedding；
 - ANN 统一为**候选集精确 IP 暴力打分**（`common/scoring.py`）——OpenViking 本仓的原生
