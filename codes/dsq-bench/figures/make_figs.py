@@ -28,9 +28,11 @@ plt.rcParams.update({
     "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 200,
 })
 
-DESIGNS = [("ov", "OV / DirIndex", ""), ("pe-online", "PE-ONLINE", "///"),
-           ("pe-offline", "PE-OFFLINE", "...")]
-COLORS = {"ov": "#bdbdbd", "pe-online": "#8da0cb", "pe-offline": "#2b5d8a"}
+DESIGNS = [("ov", "OV code (trie, exact postings)", ""),
+           ("pe-online", "PE-ONLINE", "///"),
+           ("pe-offline-paper", "TRIEHI (paper diff-set)", "..."),
+           ("pe-offline", "TRIEHI-Local (fix)", "xx")]
+COLORS = {"ov": "#bdbdbd", "pe-online": "#8da0cb", "pe-offline-paper": "#2b5d8a", "pe-offline": "#c49a6c"}
 SCEN = [
     ("wiki", "derived", "-1", "WIKI rec"),
     ("wiki", "derived", "0", "WIKI non-rec"),
@@ -64,10 +66,10 @@ def load():
 
 def bars(ax, metric, title, ylabel, data, legend=False):
     x = np.arange(len(data))
-    w = 0.26
+    w = 0.20
     for i, (d, lab, hatch) in enumerate(DESIGNS):
         v = [data[s][d][metric] for s in data]
-        ax.bar(x + (i - 1) * w, v, w, label=lab, color=COLORS[d], hatch=hatch,
+        ax.bar(x + (i - 1.5) * w, v, w, label=lab, color=COLORS[d], hatch=hatch,
                edgecolor="black", linewidth=0.4)
     ax.set_yscale("log")
     ax.set_xticks(x)
@@ -77,7 +79,7 @@ def bars(ax, metric, title, ylabel, data, legend=False):
     ax.grid(axis="y", which="major", color="0.85", linewidth=0.5)
     ax.set_axisbelow(True)
     if legend:
-        ax.legend(loc="lower left", frameon=False, ncol=3, fontsize=6.5)
+        ax.legend(loc="lower left", frameon=False, ncol=3, fontsize=6)
 
 
 def save(fig, name):
@@ -94,7 +96,7 @@ def main():
     bars(axes[0], "res", "(a) mean", "Directory resolution (µs, log)", data)
     bars(axes[1], "res_p99", "(b) p99", "", data)
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False,
+    fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False,
                bbox_to_anchor=(0.5, 1.02))
     fig.tight_layout(pad=0.4, rect=(0, 0, 1, 0.93))
     save(fig, "fig-dsq-resolve.svg")
@@ -103,7 +105,7 @@ def main():
     fig, axes = plt.subplots(1, 2, figsize=(7.16, 2.6))
     bars(axes[0], "e2e", "(a) end-to-end mean", "Latency (µs, log)", data)
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="upper center", ncol=3, frameon=False,
+    fig.legend(handles, labels, loc="upper center", ncol=4, frameon=False,
                bbox_to_anchor=(0.5, 1.02))
     x = np.arange(len(data))
     search = [data[s]["pe-offline"]["search"] for s in data]

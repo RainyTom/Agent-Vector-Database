@@ -631,7 +631,22 @@ grep -rn "kBitmapGroupDir\|get_merged_bitmaps\|para" OpenViking/src OpenViking/o
 ## 9. 复现实验（2026-11-28，`codes/dsq-bench/`）
 
 在论文发布的 WIKI-Dir / ARXIV-Dir 上跑 DSQ（输入向量 + 目标目录 → 递归/非递归 top-k），
-对比本仓实现（`ov`：trie + 精确路径 posting）与论文 §III 的 `pe-online` / `pe-offline`。
+对比本仓实现、论文 §III 的 PE-ONLINE 与 §IV 的 TRIEHI。**命名修正**：
+
+| 标签 | 实际实现 | 论文对应 |
+|---|---|---|
+| `ov` | OpenViking 代码：trie + 精确路径 posting；递归 = DFS 子树 + 叶位图并集 | **PE-ONLINE 语义**（枚举结构换成 trie），不是 TRIEHI |
+| `pe-online` | 直接父 path posting + 排序键前缀枚举 | §III-A PE-ONLINE |
+| `pe-offline` | 节点级 `Inc(v)` + 非递归读 `Local(v)` | **TRIEHI 的存储/递归查询**；非递归为多归属修正 |
+| `pe-offline-paper` | 同一节点级 `Inc(v)` + 论文差集 `Inc(p) − ⋃Inc(child)` | **TRIEHI 的非递归语义**（PE-OFFLINE 定义相同；DSQ 代价相同，差别在存储布局与 MOVE） |
+
+论文真正的 PE-OFFLINE（扁平 path-key 祖先 posting）未单独成臂：与 TRIEHI 的 DSQ 代价相同，
+区别在存储（重复路径字符串、无拓扑共享）与 MOVE（重写子树 path key vs 重挂节点）。
+
+**代码 vs 论文 TRIEHI**：代码节点只有 `segment/children/parent/leaf_bitmap`，无 `inclusive_ids`；
+递归靠 DFS + FastUnion（PE-ONLINE 同阶）；非递归是精确键查表；DSM 是应用层 URI 重写
+（O(子树记录数)），无 trie MOVE/MERGE；删除只 `Unset` 不回收。
+
 ANN 统一为精确暴力打分（本快照唯一原生执行器 BruteForceIndex；论文 PG/IVF 不在仓内），
 四设计同口径。CSV 全量结果见 `codes/dsq-bench/results/`。
 
@@ -641,13 +656,13 @@ ANN 统一为精确暴力打分（本快照唯一原生执行器 BruteForceIndex
 |---|---|---:|---:|---:|---:|---:|
 | WIKI derived rec | ov | 1,642,831 | 353,243 µs | 451,325 µs | 89,110 µs | 442.4 ms |
 | WIKI derived rec | pe-online | 1,642,831 | 491,277 µs | 625,875 µs | 89,110 µs | 580.4 ms |
-| WIKI derived rec | **pe-offline** | 1,642,831 | **74.8 µs** | 152.8 µs | 89,110 µs | **89.2 ms** |
+| WIKI derived rec | **triehi (Local)** | 1,642,831 | **74.8 µs** | 152.8 µs | 89,110 µs | **89.2 ms** |
 | WIKI derived non-rec | ov / pe-online / pe-offline | 32 | 16.1 / 15.8 / 13.8 µs | ≤39.9 µs | 300 µs | 0.31–0.32 ms |
 | WIKI paper-depths rec | ov | 23,519 | 5,647 µs | 173,267 µs | 2,050 µs | 7.70 ms |
-| WIKI paper-depths rec | **pe-offline** | 23,519 | **12.0 µs** | 82.2 µs | 2,050 µs | **2.06 ms** |
+| WIKI paper-depths rec | **triehi (Local)** | 23,519 | **12.0 µs** | 82.2 µs | 2,050 µs | **2.06 ms** |
 | ARXIV cat rec | ov | 615,955 | 1,231.5 µs | 3,177 µs | 58,290 µs | 59.52 ms |
 | ARXIV cat rec | pe-online | 615,955 | 1,172.6 µs | 2,970 µs | 58,290 µs | 59.47 ms |
-| ARXIV cat rec | **pe-offline** | 615,955 | **131.5 µs** | 261.4 µs | 58,290 µs | **58.42 ms** |
+| ARXIV cat rec | **triehi (Local)** | 615,955 | **131.5 µs** | 261.4 µs | 58,290 µs | **58.42 ms** |
 | ARXIV cat non-rec | ov / pe-online / pe-offline | 59,911 | 47.2 / 47.2 / 46.8 µs | ≤192 µs | 14,070 µs | 14.12 ms |
 | ARXIV time rec | ov / pe-online / pe-offline | 79,852 | 34.7 / 35.6 / **12.3 µs** | 115 / 105 / 33.7 µs | 21,220 µs | 21.2 ms |
 
