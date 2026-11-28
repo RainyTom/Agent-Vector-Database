@@ -625,3 +625,61 @@ grep -rn "kBitmapGroupDir\|get_merged_bitmaps\|para" OpenViking/src OpenViking/o
 | L0/L1/L2 | `collection_schemas.py:108-118`；`abstract_overview.py:40, 574-575` |
 
 论文证据：`paper/2606.16903.md`（§II 定义、§III 展开方案、§IV TRIEHI、Table I–V、§IV-C 集成、Table VI–VII）。
+
+---
+
+## 9. 复现实验（2026-11-28，`codes/dsq-bench/`）
+
+在论文发布的 WIKI-Dir / ARXIV-Dir 上跑 DSQ（输入向量 + 目标目录 → 递归/非递归 top-k），
+对比本仓实现（`ov`：trie + 精确路径 posting）与论文 §III 的 `pe-online` / `pe-offline`。
+ANN 统一为精确暴力打分（本快照唯一原生执行器 BruteForceIndex；论文 PG/IVF 不在仓内），
+四设计同口径。CSV 全量结果见 `codes/dsq-bench/results/`。
+
+### 9.1 目录解析 + 端到端
+
+| 场景 | 设计 | 候选均值 | 解析 mean | 解析 p99 | 检索 mean | e2e mean |
+|---|---|---:|---:|---:|---:|---:|
+| WIKI derived rec | ov | 1,642,831 | 353,243 µs | 451,325 µs | 89,110 µs | 442.4 ms |
+| WIKI derived rec | pe-online | 1,642,831 | 491,277 µs | 625,875 µs | 89,110 µs | 580.4 ms |
+| WIKI derived rec | **pe-offline** | 1,642,831 | **74.8 µs** | 152.8 µs | 89,110 µs | **89.2 ms** |
+| WIKI derived non-rec | ov / pe-online / pe-offline | 32 | 16.1 / 15.8 / 13.8 µs | ≤39.9 µs | 300 µs | 0.31–0.32 ms |
+| WIKI paper-depths rec | ov | 23,519 | 5,647 µs | 173,267 µs | 2,050 µs | 7.70 ms |
+| WIKI paper-depths rec | **pe-offline** | 23,519 | **12.0 µs** | 82.2 µs | 2,050 µs | **2.06 ms** |
+| ARXIV cat rec | ov | 615,955 | 1,231.5 µs | 3,177 µs | 58,290 µs | 59.52 ms |
+| ARXIV cat rec | pe-online | 615,955 | 1,172.6 µs | 2,970 µs | 58,290 µs | 59.47 ms |
+| ARXIV cat rec | **pe-offline** | 615,955 | **131.5 µs** | 261.4 µs | 58,290 µs | **58.42 ms** |
+| ARXIV cat non-rec | ov / pe-online / pe-offline | 59,911 | 47.2 / 47.2 / 46.8 µs | ≤192 µs | 14,070 µs | 14.12 ms |
+| ARXIV time rec | ov / pe-online / pe-offline | 79,852 | 34.7 / 35.6 / **12.3 µs** | 115 / 105 / 33.7 µs | 21,220 µs | 21.2 ms |
+
+![DSQ resolution](figures/fig-dsq-resolve.svg)
+
+![DSQ end-to-end](figures/fig-dsq-e2e.svg)
+
+### 9.2 结论
+
+1. **递归解析**：PE-OFFLINE 一致最优——WIKI 深层锚比 OV/PE-ONLINE 快 4,700× / 6,600×，ARXIV cat 快 9.4× / 8.9×，方向与论文 Table IV 一致（本实现为 Python，绝对值不可直接对标论文 C++）。
+2. **非递归**：三设计同阶（µs 级）；论文差集变体更慢且候选错误（见下）。
+3. **端到端**：候选集大时 ANN 主导（ARXIV cat 检索 58 ms，解析 <2%），与论文「解析只占端到端 0.1–1%」一致；候选集小时解析重新成为差异（WIKI paper-depths 7.70 → 2.06 ms）。
+
+### 9.3 正确性发现：非递归差集在多归属下失效
+
+`pe-offline-paper`（严格按 §III-B：`Inc(v) − ⋃Inc(child)`）在**多归属**数据上丢候选：
+ARXIV cat non-recursive 76/1000 查询受损，候选均值 59,911 → 37,022，最坏归零。
+原因：条目同时绑定 v 与 v 的后代时，差集把它从 v 的直接绑定中减掉。
+正确实现需保留 Local(v) posting（即 `pe-offline`）。四设计递归候选集逐一相等，
+ARXIV 发布 GT 100% 落在递归 scope 内（cat 1000/1000、time 501/501）。
+
+### 9.4 数据完整性核验
+
+| 项 | WIKI-Dir | ARXIV-Dir |
+|---|---|---|
+| 条目 / 文件大小 | 1,941,679 / 7,960,883,900B = N×4100 ✓ | 2,763,543 / 11,330,526,300B = N×4100 ✓ |
+| 语料范数 | ≈1（已归一化） | ≈16.8（未归一化，需 cosine） |
+| query↔语料同空间 | **否**（到 GT 文档 cos≈随机） | 是（0.853 vs 随机 0.392） |
+| GT 是否向量 top-k | 否（中位 rank 592,926/1.94M） | 否（3/100 进 top-100，中位 rank 3,641/14,294） |
+
+处置：WIKI 仅重嵌 456 条 query（bge-m3；`cos(GT)=0.44–0.51` vs 随机 0.24–0.27），
+语料向量不动；发布 GT 仅用于 scope 包含验证，召回用自算 in-scope 暴力 GT。
+
+复现入口：`codes/dsq-bench/README.md`；图源数据 `codes/dsq-bench/results/*.csv`；
+图脚本 `codes/dsq-bench/figures/make_figs.py`。
