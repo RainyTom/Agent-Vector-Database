@@ -88,3 +88,38 @@ cd code
 ```
 
 输出：`experiments/dsq_{wiki,arxiv}_{resolve,vec}.csv`。
+
+## 三方案对比（exp2：TrieHI / iRangeGraph / R-NSG，DFS 序单归属口径）
+
+同一语料、同一 544 行 scope（456 递归 + 88 非递归）、同一自算 GT（in-scope top-10）下的横向对比。
+设计见 `exp-design-triehi-vs-range.md`，数据适配见 `exp2_build_bins.py`。
+
+| 目录 | 内容 |
+|---|---|
+| `iRangeGraph/` | 官方实现 + 我们的 MinGW 兼容与计时拆分补丁（`range_filter` 与 `TopDown_nodeentries_search` 分开计时，CSV 增 `filtertime` 列） |
+| `R-NSG/` | 官方 C++（Linux: `xmake f -m release && xmake -r rnsg-new`） |
+| `rnsg-py/` | RNSG 的 Python 移植（faiss HNSW KNNG + numba RRNG 剪枝 + 范围束搜索） |
+| `exp2_*.py|sh` | 数据适配 / 三臂评估 / 汇总 |
+
+### 复现顺序
+
+```bash
+# 0) 依赖：uv sync（repo 根）；RNSG 原始 C++ 需 faiss（xmake 自动拉取）
+python exp2_build_bins.py          # WIKI fvecs -> DFS 序 data.bin/query.bin/ranges/gt
+# 1) iRangeGraph
+cd iRangeGraph/build && cmake .. -DCMAKE_BUILD_TYPE=Release && make -j8
+./tests/buildindex --data_type float --base_file ../../exp2/irangegraph/data.bin \
+  --index_file ../../exp2/irangegraph/index.bin --M 16 --efc 200 --threads 8
+./tests/search --data_type float --base_file ../../exp2/irangegraph/data.bin \
+  --query_file ../../exp2/irangegraph/query.bin --range_saveprefix ../../exp2/irangegraph/ranges/17. \
+  --groundtruth_saveprefix ../../exp2/irangegraph/gt/17. --index_file ../../exp2/irangegraph/index.bin \
+  --result_saveprefix ../../exp2/irangegraph/results/ --M 16
+# 2) R-NSG（服务器 Linux）或 Python 移植
+python exp2_rnsg_build.py && python exp2_rnsg_eval.py 200
+# 3) TrieHI 臂（本 repo 的 dsq_bench ov/triehi 单归属口径）
+python exp2_triehi_arm.py
+# 4) 汇总
+python exp2_summary.py             # -> experiments/exp2_summary.csv
+```
+
+数据（WIKI-Dir / ARXIV-Dir 语料与查询）不在本仓库；见 `MANIFEST.md` 与数据集说明。
