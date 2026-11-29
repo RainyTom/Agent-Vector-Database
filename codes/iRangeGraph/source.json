@@ -1,0 +1,34 @@
+{
+  "repository": "https://github.com/YuexuanXu7/iRangeGraph",
+  "revision": "3cfa10b7bafe683f6ae51f8796a965bd71041799",
+  "tree_sha": "3cfa10b7bafe683f6ae51f8796a965bd71041799",
+  "retained_subset": "All upstream text source, build files, README and Apache-2.0 LICENSE; technical_report.pdf omitted.",
+  "hash_algorithm": "git blob SHA-1",
+  "files": {
+    ".gitignore": "e4b49ae1a3a2e2b5c2de40e0e2dadf3d12d0187f",
+    "CMakeLists.txt": "be9d6afebca1620cb1dff19dd96c234b3bd0ac0b",
+    "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+    "README.md": "d8c1b880e4c4dbead4b580c46ec41a1a464e43c2",
+    "include/bruteforce.h": "3ef1f2d4f0038f7cfff70049764fbb8af4b81d0c",
+    "include/construction.h": "a74c60c57d84285e9cfe0c04248d16bb9d88050e",
+    "include/hnswalg.h": "4ff9035ab66d791862d8188ba1b4db5114002c32",
+    "include/hnswlib.h": "47e5b6af756e2109800e28190d41116897c4628a",
+    "include/iRG_search.h": "b54ef7161809e0a159bf81c5391843747ddd6813",
+    "include/iRG_search_multi.h": "0b3e22abb2ffbbfd712a5dc2f89429cfc4ab4698",
+    "include/memory.hpp": "857be91b75e6184a98046b7cd55615ea38681f1e",
+    "include/searcher.hpp": "4d2d81615f7fcb4c670ee45083d7ff0b3cb51382",
+    "include/space_ip.h": "6ec1a3bc248c1ab8f13fecef4a68fe84f7b33522",
+    "include/space_l2.h": "d7a54dc9d2f20f8f7e58d5b4f0d1e5ecbb5c7d25",
+    "include/utils.h": "435f49405ff256b5aa554e78cb591278dfefac50",
+    "include/utils_multi.h": "7b2038772eab49b0d7a8ef6e461e9306144f46d2",
+    "include/visited_list_pool.h": "1b1a23ee549ab0d79ebd9940d75bc30048fc6696",
+    "tests/CMakeLists.txt": "730ece32cfce138bb90d18d3e9aca251fa1f907a",
+    "tests/buildindex.cpp": "817602fe47e5e6c9f748db4dafee51832ed017c4",
+    "tests/search.cpp": "ae06682522695c6a310ee7a010a13a8c0e768092",
+    "tests/search_multi.cpp": "48845f126e7753619ef8714ef5266a73a0eb74c9"
+  },
+  "algorithm_modifications": false,
+  "local_additions": [
+    "source.json"
+  ]
+}

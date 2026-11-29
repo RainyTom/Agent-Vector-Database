@@ -1,0 +1,757 @@
+{
+  "scheme": "RNSG",
+  "upstream": {
+    "repository": "https://github.com/fallleaves01/R-NSG",
+    "branch": "main",
+    "revision": "033a3b5a7bb223cda88a2bd2abf70b9badc3f36e",
+    "archive_url": "https://codeload.github.com/fallleaves01/R-NSG/zip/033a3b5a7bb223cda88a2bd2abf70b9badc3f36e"
+  },
+  "source_policy": "Retained native C++ source, author README, xmake and supporting files restored to exact pinned upstream bytes; no algorithm, scratch API, seed forwarding or optimization patches. SimSIMD relocated unchanged. source.json is integration metadata, not author source.",
+  "retained_files": [
+    {
+      "path": ".clang-format",
+      "upstream_path": ".clang-format",
+      "sha256": "abbcae02e33d3c7133c230b75f6babc30539318b4b760840d5a756141250e999",
+      "bytes": 93
+    },
+    {
+      "path": ".clangd",
+      "upstream_path": ".clangd",
+      "sha256": "448ef62d7f5115f7684d0f85d275cd346f2ffc3c7a1ec787713deb2217cd0e49",
+      "bytes": 45
+    },
+    {
+      "path": ".gitignore",
+      "upstream_path": ".gitignore",
+      "sha256": "5b9066fd500e4dedfa932bc8915b23b8f80f89064d001f1272ff1ffbb7a22277",
+      "bytes": 836
+    },
+    {
+      "path": "README.md",
+      "upstream_path": "README.md",
+      "sha256": "d732eccfd8b2dd322322fde42568d0e18d17d357af876524ef6ea7ee5ea5a970",
+      "bytes": 8396
+    },
+    {
+      "path": "doc/ALGORITHM_PSEUDOCODE.md",
+      "upstream_path": "doc/ALGORITHM_PSEUDOCODE.md",
+      "sha256": "0fdf82aba86dbb63fd6b0cb824c8d7261a2914d129379bbe078e57d9a055295b",
+      "bytes": 17737
+    },
+    {
+      "path": "doc/ENGINEERING_CONTEXT.md",
+      "upstream_path": "doc/ENGINEERING_CONTEXT.md",
+      "sha256": "a4876bf0997359742b17c3ff6e3efbd0bd701beda880e6ac24d161d399339122",
+      "bytes": 16513
+    },
+    {
+      "path": "include/Ablation/BuilderAblation.hpp",
+      "upstream_path": "include/Ablation/BuilderAblation.hpp",
+      "sha256": "69e32b9509b419a01fddf368768088a6e9962b5a120d5db09cb3c161725f3644",
+      "bytes": 11709
+    },
+    {
+      "path": "include/Ablation/WorkerAblation.hpp",
+      "upstream_path": "include/Ablation/WorkerAblation.hpp",
+      "sha256": "0869f21799a27bef82c167e1182759fde4232ffcf04816203af8e873c7290807",
+      "bytes": 16571
+    },
+    {
+      "path": "include/Core/Builder.hpp",
+      "upstream_path": "include/Core/Builder.hpp",
+      "sha256": "6eb04f0f1920c8529e1e8c8c92d564405a728f7a6b58ba236bce370e43b0c72c",
+      "bytes": 11208
+    },
+    {
+      "path": "include/Core/Concepts.hpp",
+      "upstream_path": "include/Core/Concepts.hpp",
+      "sha256": "fe80222fed6b71481fb207b0e43993c4d8658aa07c4383d914958bf2303b1c1d",
+      "bytes": 636
+    },
+    {
+      "path": "include/Core/Searcher.hpp",
+      "upstream_path": "include/Core/Searcher.hpp",
+      "sha256": "6cd2c4dc211c5601daaab82be1b7366e260f397ac5170f0aa23315a2fd5406e4",
+      "bytes": 4852
+    },
+    {
+      "path": "include/Core/Worker.hpp",
+      "upstream_path": "include/Core/Worker.hpp",
+      "sha256": "a5376c6c04b670be8dda8e6bbc829f37da46ea659bdf7a143e1d60462f0f7e94",
+      "bytes": 22104
+    },
+    {
+      "path": "include/EnhancedRNSG/Builder.hpp",
+      "upstream_path": "include/EnhancedRNSG/Builder.hpp",
+      "sha256": "64d1d2bbc7fc4afeb4dd400706c530fdf52db754ed0920fb0acdcc04d1b906fc",
+      "bytes": 88648
+    },
+    {
+      "path": "include/EnhancedRNSG/Worker.hpp",
+      "upstream_path": "include/EnhancedRNSG/Worker.hpp",
+      "sha256": "a9e70074256fcb83ff14607ec48c29ba34a1f98bea6f7e841ab1ff2c24d61968",
+      "bytes": 56604
+    },
+    {
+      "path": "include/Graph/Concepts.hpp",
+      "upstream_path": "include/Graph/Concepts.hpp",
+      "sha256": "bfa16139f2c1b92898efc2a9399aba9c261d964227afa65e3924525d3673a4b8",
+      "bytes": 399
+    },
+    {
+      "path": "include/Graph/GraphIndex.hpp",
+      "upstream_path": "include/Graph/GraphIndex.hpp",
+      "sha256": "64904dd2dee0a63834c715b2751010d935c3746ca7096fdcc3faed2f572d5588",
+      "bytes": 9695
+    },
+    {
+      "path": "include/IO/Concepts.hpp",
+      "upstream_path": "include/IO/Concepts.hpp",
+      "sha256": "8f0e8c6f8614a24515278083faf18048cf830cd3387b8691115a914c6c359470",
+      "bytes": 789
+    },
+    {
+      "path": "include/IO/TypeIO.hpp",
+      "upstream_path": "include/IO/TypeIO.hpp",
+      "sha256": "739c80d6157c0433affd42a5d0a8c3be9280adeea1e7c605415873bcaad2018e",
+      "bytes": 10907
+    },
+    {
+      "path": "include/PCH.hpp",
+      "upstream_path": "include/PCH.hpp",
+      "sha256": "b3410cf1df75fbad7dfef4264a1019d70210fbd54b4a043aeac6abcb5d2564af",
+      "bytes": 683
+    },
+    {
+      "path": "include/RNSG/Builder.hpp",
+      "upstream_path": "include/RNSG/Builder.hpp",
+      "sha256": "96fb788a0bdb06c53895127877de36e72a2b09672d748163365c4db0bbc1a3ff",
+      "bytes": 52442
+    },
+    {
+      "path": "include/RNSG/QueryLogCsv.hpp",
+      "upstream_path": "include/RNSG/QueryLogCsv.hpp",
+      "sha256": "58e8f22c46915fcda42285f177f9f70ab3fe505c760b73e94dd8401495d25522",
+      "bytes": 5949
+    },
+    {
+      "path": "include/RNSG/Searcher.hpp",
+      "upstream_path": "include/RNSG/Searcher.hpp",
+      "sha256": "dca5ee6a821464bda1eee3917740a51d4505c127ddbc6782187ce2f607221963",
+      "bytes": 104092
+    },
+    {
+      "path": "include/RNSG/Worker.hpp",
+      "upstream_path": "include/RNSG/Worker.hpp",
+      "sha256": "0a97628875fb4d0d6ec6e4e27f5a91d9a1346b2ded9261b06e59a20c54396393",
+      "bytes": 130605
+    },
+    {
+      "path": "include/RNSGNav/Searcher.hpp",
+      "upstream_path": "include/RNSGNav/Searcher.hpp",
+      "sha256": "a0a7bf1bd29303649657f4f515da155de9abb14e09b43bcb2f942bc7cc45062e",
+      "bytes": 6378
+    },
+    {
+      "path": "include/RNSGNav/Worker.hpp",
+      "upstream_path": "include/RNSGNav/Worker.hpp",
+      "sha256": "a10f939b9771508adf7c877b17e955ddbf72abd97420521e277cfbca8e478212",
+      "bytes": 15121
+    },
+    {
+      "path": "include/Utils/DynamicBitset.hpp",
+      "upstream_path": "include/Utils/DynamicBitset.hpp",
+      "sha256": "d0f8e3f4daaf0cee80e48ffc8120c93781c2876270af428145260342a776fdc2",
+      "bytes": 3931
+    },
+    {
+      "path": "include/Utils/ExFunc.hpp",
+      "upstream_path": "include/Utils/ExFunc.hpp",
+      "sha256": "20c7b2dcb9d889ab6f29bae7822c916f23f545ed6ff38700f1478b92bf647fe9",
+      "bytes": 1446
+    },
+    {
+      "path": "include/Utils/InitFunc.hpp",
+      "upstream_path": "include/Utils/InitFunc.hpp",
+      "sha256": "e53ed7273ce490fec69fd4251da4f61bd6012ff241ae311887a8690f721284e9",
+      "bytes": 938
+    },
+    {
+      "path": "include/Utils/Recorder.hpp",
+      "upstream_path": "include/Utils/Recorder.hpp",
+      "sha256": "ef2600e9bbc11f882ac3c5ea29ca3856c1a93a91be0ec300760fe2d838fc4839",
+      "bytes": 458
+    },
+    {
+      "path": "include/Utils/Threading.hpp",
+      "upstream_path": "include/Utils/Threading.hpp",
+      "sha256": "c7310ffa2793b68a7bf0de5e2e5744db4884842997ff36f09f4a24ce8c491534",
+      "bytes": 1212
+    },
+    {
+      "path": "include/Utils/Timer.hpp",
+      "upstream_path": "include/Utils/Timer.hpp",
+      "sha256": "1cf71805514740e3802595422d61a0921692ebc83f2fb69d88797c85d79ca292",
+      "bytes": 659
+    },
+    {
+      "path": "include/Vector/Concepts.hpp",
+      "upstream_path": "include/Vector/Concepts.hpp",
+      "sha256": "215ff9afaad1333b885005cbdc9232a43702ec4d2b161b4d458a6db1054cc9a5",
+      "bytes": 1711
+    },
+    {
+      "path": "include/Vector/I8Distance.hpp",
+      "upstream_path": "include/Vector/I8Distance.hpp",
+      "sha256": "730b58f819546e5410a022bf36ba47711f0a2fe62e9c1b15633a713277bc41d8",
+      "bytes": 1188
+    },
+    {
+      "path": "include/Vector/VectorList.hpp",
+      "upstream_path": "include/Vector/VectorList.hpp",
+      "sha256": "ed31dd60434e87879b8c56bc480a1cbce82f6834be717fac566a15ef5e4cdadb",
+      "bytes": 16859
+    },
+    {
+      "path": "repo/packages/f/faiss-cpu/xmake.lua",
+      "upstream_path": "repo/packages/f/faiss-cpu/xmake.lua",
+      "sha256": "392b5632897d9cfa86fb3770af09223ace8479a86e80836cb111d6a78ef80405",
+      "bytes": 849
+    },
+    {
+      "path": "src/main.cpp",
+      "upstream_path": "src/main.cpp",
+      "sha256": "1306630646c7a09578a8ca3a773869f78a6ef5764f05deef6452361751cdb7e4",
+      "bytes": 827
+    },
+    {
+      "path": "src/main_ablation.cpp",
+      "upstream_path": "src/main_ablation.cpp",
+      "sha256": "371796e08caafa6cf7a659b5f95760f33766cf2effe2824562288ecece598a18",
+      "bytes": 868
+    },
+    {
+      "path": "src/main_analyzer.cpp",
+      "upstream_path": "src/main_analyzer.cpp",
+      "sha256": "bf86c401d7862c9b99884e1b0a70b4f85d4f19433171e5f20a57d2c01199ec5a",
+      "bytes": 70044
+    },
+    {
+      "path": "src/main_annotate.cpp",
+      "upstream_path": "src/main_annotate.cpp",
+      "sha256": "07b20f2cf8f649363d9700bd9bbccac01d18cddf536165e32bb8244110a22253",
+      "bytes": 10454
+    },
+    {
+      "path": "src/main_conflict_annotate.cpp",
+      "upstream_path": "src/main_conflict_annotate.cpp",
+      "sha256": "463875376a377f15690ab7389f4501deac8c116b6a6bb90181685b58b21502af",
+      "bytes": 14755
+    },
+    {
+      "path": "src/main_conflict_audit.cpp",
+      "upstream_path": "src/main_conflict_audit.cpp",
+      "sha256": "a456204bf1aab89796d49f4ff60710796de9c223bf495c5a58f0d77b1caeefa7",
+      "bytes": 19600
+    },
+    {
+      "path": "src/main_enhanced_rnsg.cpp",
+      "upstream_path": "src/main_enhanced_rnsg.cpp",
+      "sha256": "38746cde2bff1738e40f8cf3dededf62c7597ad7034e9a150f8469885e39c906",
+      "bytes": 864
+    },
+    {
+      "path": "src/main_graph_reorder.cpp",
+      "upstream_path": "src/main_graph_reorder.cpp",
+      "sha256": "e77dd65b65018cd87b68ae62ae40c304979cdd547dbf16a97bae8fc3992916b6",
+      "bytes": 7752
+    },
+    {
+      "path": "src/main_rnsg.cpp",
+      "upstream_path": "src/main_rnsg.cpp",
+      "sha256": "d4cfcd9f9011440ce0ec78ad12eb4d5eb1e17e1888ad9485803b69e0f80bd268",
+      "bytes": 983
+    },
+    {
+      "path": "src/main_rnsg_2d.cpp",
+      "upstream_path": "src/main_rnsg_2d.cpp",
+      "sha256": "27493edf388352d658da5f33a2279dfba7fdf7ecdc97a9ca9823205c6ad5aab8",
+      "bytes": 35161
+    },
+    {
+      "path": "src/main_rnsg_2d_fast.cpp",
+      "upstream_path": "src/main_rnsg_2d_fast.cpp",
+      "sha256": "ea90c7515dccb2573a50c1a229073a2cffe7d26d6dbc43534d1b5213f4702dbc",
+      "bytes": 24327
+    },
+    {
+      "path": "src/main_rnsg_diag.cpp",
+      "upstream_path": "src/main_rnsg_diag.cpp",
+      "sha256": "f775861999c82f0f6eae07d8b9412687cd5f625120b71813e44abc4a4e007214",
+      "bytes": 190869
+    },
+    {
+      "path": "src/main_rnsg_nav.cpp",
+      "upstream_path": "src/main_rnsg_nav.cpp",
+      "sha256": "08f3d64b4cc9a2a06c2da0e0a47cf3c0bb8bf817c82cf01eb7d0478a019d8cc3",
+      "bytes": 830
+    },
+    {
+      "path": "src/main_rnsg_new.cpp",
+      "upstream_path": "src/main_rnsg_new.cpp",
+      "sha256": "6a87cbe26ee0f728abd6faa3457ef0f0bcf170b84a89d6e3dd4a69e23cea8b5e",
+      "bytes": 1154
+    },
+    {
+      "path": "src/main_role_annotate.cpp",
+      "upstream_path": "src/main_role_annotate.cpp",
+      "sha256": "075eddd116341debb0f3709faa4a69bc159d37ae28229a1741474a86bdc9f511",
+      "bytes": 11345
+    },
+    {
+      "path": "src/main_survival.cpp",
+      "upstream_path": "src/main_survival.cpp",
+      "sha256": "f75e6d24199bc2c46ed40ecd7e09eaaec9320a6aaf011d0bfa922657aee04130",
+      "bytes": 15335
+    },
+    {
+      "path": "src/main_trace_reorder.cpp",
+      "upstream_path": "src/main_trace_reorder.cpp",
+      "sha256": "b641f1eb0cfd84461a1c7141dfd36d5a426ab35aea681affb1b5510032ecb317",
+      "bytes": 26225
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/LICENSE",
+      "upstream_path": "third_party/simsimd-6.5.16/LICENSE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "bytes": 11357
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/README.md",
+      "upstream_path": "third_party/simsimd-6.5.16/README.md",
+      "sha256": "14192578d26b09c994427afd6c9f95e993cec4a72880fb70e017ebd197965000",
+      "bytes": 391
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/VERSION",
+      "upstream_path": "third_party/simsimd-6.5.16/VERSION",
+      "sha256": "665f977ef1abc4c90db8c05a1fdb6edaec1f7778b8b08fbc32cb1ee4846d0183",
+      "bytes": 6
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/module.modulemap",
+      "upstream_path": "third_party/simsimd-6.5.16/include/module.modulemap",
+      "sha256": "6fab5a560f6dbea9d6e76baa0067b176e52b53d9331ff87444d2dd377e15694f",
+      "bytes": 64
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/binary.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/binary.h",
+      "sha256": "8922988e27145f23da8e6924018ce9f805806be362d1bc13483e0eeefbe00407",
+      "bytes": 25426
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/curved.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/curved.h",
+      "sha256": "c9187537081d4298c8fc76935d5491b49994f150997f43986a6277e2225fddde",
+      "bytes": 85468
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/dot.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/dot.h",
+      "sha256": "761e2d48a0ec7fbbfba7d4ed4fc1ef0ea1f38e45ca8fe2c92caf0927b553d437",
+      "bytes": 101048
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/elementwise.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/elementwise.h",
+      "sha256": "3c4ab6671891a320c5e1a52f9f7feda4cc91c5ea43aeee7923fd0b93fd90a4b3",
+      "bytes": 113427
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/geospatial.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/geospatial.h",
+      "sha256": "a6a3b5efe043e8a2362a94ea9c9c46ccb18a92129c81274b7a57a66d3596c53f",
+      "bytes": 1348
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/mesh.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/mesh.h",
+      "sha256": "21e9544efda543ec7d4afc7bd89bd9a7e73a2627a945b7b5cabbf51b4c7b63c4",
+      "bytes": 4102
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/probability.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/probability.h",
+      "sha256": "86b031b31e2fb6f55e70fda5f7a77e716267810e2864dee716d1815f9cc3a396",
+      "bytes": 30419
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/simsimd.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/simsimd.h",
+      "sha256": "27db93f6487a918834907f2504aea4f912d68de4eed931b236481e9fa7bfa9ba",
+      "bytes": 127611
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/sparse.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/sparse.h",
+      "sha256": "6fd75755ce363ca999f3a44eb90353c11511c8c87bbe0461bc05e1e375788ad1",
+      "bytes": 70590
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/spatial.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/spatial.h",
+      "sha256": "2e73518bb06e4c816cf52de5b25a4c04773492196ab426e8a96260ea758ffbf9",
+      "bytes": 121807
+    },
+    {
+      "path": "../third_party/simsimd-6.5.16/include/simsimd/types.h",
+      "upstream_path": "third_party/simsimd-6.5.16/include/simsimd/types.h",
+      "sha256": "cec109f2feebfbc18bc8078e39db47443a384a49e3b335f6ee5bd266cb53ef65",
+      "bytes": 26059
+    },
+    {
+      "path": "xmake.lua",
+      "upstream_path": "xmake.lua",
+      "sha256": "2436d223d3fbd6307f31856f9023ebe838daa75eade3a1b3af67c1ca7dad6cda",
+      "bytes": 15262
+    }
+  ],
+  "omitted_upstream_files": [
+    {
+      "path": ".vscode/launch.json",
+      "reason": "Not needed for the retained native-source subset"
+    },
+    {
+      "path": ".vscode/settings.json",
+      "reason": "Not needed for the retained native-source subset"
+    },
+    {
+      "path": "RNSG-full.pdf",
+      "reason": "Not needed for the retained native-source subset"
+    },
+    {
+      "path": "scripts/check.py",
+      "reason": "Inactive upstream Python wrapper; intentionally not reintroduced"
+    },
+    {
+      "path": "scripts/download.py",
+      "reason": "Inactive upstream Python wrapper; intentionally not reintroduced"
+    },
+    {
+      "path": "scripts/rnsg_curve_utils.py",
+      "reason": "Inactive upstream Python wrapper; intentionally not reintroduced"
+    },
+    {
+      "path": "scripts/run_py_api.py",
+      "reason": "Inactive upstream Python wrapper; intentionally not reintroduced"
+    },
+    {
+      "path": "scripts/run_rnsg_new_curve.py",
+      "reason": "Inactive upstream Python wrapper; intentionally not reintroduced"
+    },
+    {
+      "path": "scripts/run_siftsmall_rnsg_new_demo.py",
+      "reason": "Inactive upstream Python wrapper; intentionally not reintroduced"
+    }
+  ],
+  "license": {
+    "project_license_file": null,
+    "note": "Pinned upstream provides no project-level LICENSE; no project license has been invented. Bundled SimSIMD LICENSE is retained at the relocated dependency path.",
+    "bundled_dependency_license": "../third_party/simsimd-6.5.16/LICENSE"
+  },
+  "native_targets": {
+    "TDFANN": {
+      "source_files": [
+        "src/main.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "TDFANN_ablation": {
+      "source_files": [
+        "src/main_ablation.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "TDFANN_analyzer": {
+      "source_files": [
+        "src/main_analyzer.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg": {
+      "source_files": [
+        "src/main_rnsg.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg_diag": {
+      "source_files": [
+        "src/main_rnsg_diag.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "enhanced_rnsg": {
+      "source_files": [
+        "src/main_enhanced_rnsg.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg-new": {
+      "source_files": [
+        "src/main_rnsg_new.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": true
+    },
+    "rnsg-2d": {
+      "source_files": [
+        "src/main_rnsg_2d.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg-2d-fast": {
+      "source_files": [
+        "src/main_rnsg_2d_fast.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg_survival": {
+      "source_files": [
+        "src/main_survival.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg_graph_reorder": {
+      "source_files": [
+        "src/main_graph_reorder.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg_trace_reorder": {
+      "source_files": [
+        "src/main_trace_reorder.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg_annotate": {
+      "source_files": [
+        "src/main_annotate.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg_conflict_audit": {
+      "source_files": [
+        "src/main_conflict_audit.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg_conflict_annotate": {
+      "source_files": [
+        "src/main_conflict_annotate.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    },
+    "rnsg_role_annotate": {
+      "source_files": [
+        "src/main_role_annotate.cpp"
+      ],
+      "configuration": "xmake.lua",
+      "active_in_unified_pipeline": false
+    }
+  },
+  "active_native_cli": {
+    "author_target": "rnsg-new",
+    "entrypoint": "src/main_rnsg_new.cpp",
+    "entrypoint_reference": "src/main_rnsg_new.cpp:12-19",
+    "routing": {
+      "knng": "EnhancedRNSG::Worker::knng (delegates NNDescent to original RNSG builder)",
+      "build": "EnhancedRNSG::Worker::build / EnhancedRNSG::Builder",
+      "query": "RNSG::Worker::query",
+      "query_batch": "RNSG::Worker::query_batch",
+      "groundtruth": "EnhancedRNSG::Worker::gen_groundtruth"
+    },
+    "pipeline": "Parent-owned unified C++/shell pipeline invokes this author CLI; no native/rnsg.cpp rewrite wrapper and no upstream Python wrappers are active.",
+    "knng": {
+      "required_flags": [
+        "--dataset_file",
+        "-k",
+        "--graph_file"
+      ],
+      "optional_flags": [
+        "--threads"
+      ],
+      "reference": "include/EnhancedRNSG/Worker.hpp:28-40"
+    },
+    "build": {
+      "required_flags": [
+        "--dataset_file",
+        "--knng_file",
+        "--label_file",
+        "--index_file",
+        "--range_step",
+        "--ef_max"
+      ],
+      "recommended_author_flags": [
+        "--disable_centroid_seed_search",
+        "--reverse_refine_mode incoming",
+        "--knng_degree_cap 128"
+      ],
+      "optional_flags": [
+        "--threads",
+        "--profile_build_json"
+      ],
+      "reference": "include/EnhancedRNSG/Worker.hpp:43-226; README.md:209-221"
+    },
+    "groundtruth": {
+      "required_flags": [
+        "--dataset_file",
+        "--query_file",
+        "--label_file",
+        "--qrange_file",
+        "--qnumber",
+        "--result_file"
+      ],
+      "optional_flags": [
+        "--threads"
+      ],
+      "reference": "include/EnhancedRNSG/Worker.hpp:392-420"
+    },
+    "query_batch": {
+      "required_flags": [
+        "--dataset_file",
+        "--index_file",
+        "--query_file",
+        "--label_file",
+        "--batch_params_file",
+        "--batch_csv"
+      ],
+      "optional_flags": [
+        "--batch_result_dir",
+        "--batch_append",
+        "--nav_degree",
+        "--threads"
+      ],
+      "author_curve_setting": "--nav_degree 0",
+      "params_csv_header": [
+        "run_id",
+        "selectivity",
+        "selectivity_label",
+        "topk",
+        "beam_size",
+        "trunc_size",
+        "qrange_file",
+        "groundtruth_file",
+        "result_file"
+      ],
+      "reference": "include/RNSG/Worker.hpp:419-506; README.md:244-252"
+    },
+    "input_formats": {
+      "vectors": [
+        ".fvecs",
+        ".u8bin",
+        ".i8bin"
+      ],
+      "labels": "JSON array of one uint64 label per base vector",
+      "ranges": "Flat JSON array [l0,r0,l1,r1,...] with closed label ranges",
+      "neighbor_results": "Flat JSON array in original base-vector ID space; topk IDs per query"
+    },
+    "build_recipe": {
+      "language": "C++20",
+      "source": "src/main_rnsg_new.cpp",
+      "include_directories": [
+        "include",
+        "../third_party/simsimd-6.5.16/include"
+      ],
+      "dependencies": [
+        "CLI11",
+        "Eigen",
+        "spdlog (author header-only)",
+        "faiss-cpu 1.12.0",
+        "OpenMP",
+        "OpenBLAS",
+        "parallel-hashmap",
+        "mimalloc (declared by author xmake)",
+        "nlohmann_json",
+        "Threads"
+      ],
+      "author_defines": [
+        "MI_MALLOC_OVERRIDE=1",
+        "NDEBUG"
+      ],
+      "author_release_flags": [
+        "-O3",
+        "-march=native",
+        "-mtune=native",
+        "-flto=auto"
+      ],
+      "faiss_recipe_reference": "repo/packages/f/faiss-cpu/xmake.lua:1-18",
+      "faiss_options": [
+        "FAISS_ENABLE_GPU=OFF",
+        "FAISS_ENABLE_C_API=ON",
+        "FAISS_ENABLE_PYTHON=OFF",
+        "BUILD_TESTING=OFF",
+        "CMAKE_DISABLE_FIND_PACKAGE_CUDA=ON"
+      ],
+      "relocation_note": "Author xmake.lua is retained unchanged for fidelity, including its old bundled SimSIMD include path. Unified parent build must supply the relocated SimSIMD include externally rather than modify author source."
+    }
+  },
+  "preserved_upstream_limitations": [
+    {
+      "issue": "Header sentinel initializes uint64 max but tests against unsigned(-1), preserving the upstream width mismatch. Enhanced builder calls this same base init_header.",
+      "references": [
+        "include/RNSG/Builder.hpp:1194-1203",
+        "include/EnhancedRNSG/Builder.hpp:2144"
+      ],
+      "status": "Preserved; not patched"
+    },
+    {
+      "issue": "Original RNSG builder uses shared Timer map prune timings inside an OpenMP loop, without synchronization in Timer. This race risk is retained in the original variant, not removed from author source.",
+      "references": [
+        "include/RNSG/Builder.hpp:1254-1257",
+        "include/RNSG/Builder.hpp:1298-1300",
+        "include/RNSG/Builder.hpp:1335-1341",
+        "include/Utils/Timer.hpp:8-22"
+      ],
+      "status": "Preserved; not patched"
+    },
+    {
+      "issue": "Construction NNDescent has author iter=15 and no CLI seed forwarding; entry_seed is a query compatibility option, not a construction seed.",
+      "references": [
+        "include/RNSG/Builder.hpp:83-94",
+        "include/RNSG/Worker.hpp:453-455"
+      ],
+      "status": "Preserved; reproducibility metadata must not claim seed forwarding"
+    },
+    {
+      "issue": "query_batch runs the timed query loop serially even when --threads is set; thread count is used elsewhere, including recall computation.",
+      "references": [
+        "include/RNSG/Worker.hpp:2214-2219",
+        "include/RNSG/Worker.hpp:2380-2385"
+      ],
+      "status": "Preserved author measurement behavior"
+    },
+    {
+      "issue": "Native batch recall matches distance multiplicities, not strict neighbor-ID overlap; parent must not compare it as if it were a different recall definition.",
+      "references": [
+        "include/RNSG/Worker.hpp:2387-2409"
+      ],
+      "status": "Preserved author metric; unified evaluator must use declared consistent metrics"
+    }
+  ],
+  "verification": "No build or test run in this source-restoration task; parent owns final narrow smoke verification. Per-file SHA256 values identify the exact pinned upstream subset."
+}

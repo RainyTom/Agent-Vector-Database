@@ -1,0 +1,16 @@
+# Preserve the exact source bytes identified by upstream/extraction manifests.
+/codes/iRangeGraph/** -text
+/codes/RNSG/** -text
+/codes/TrieHI/src/** -text
+/codes/TrieHI/LICENSE -text
+/codes/third_party/OpenViking/** -text
+/codes/third_party/simsimd-6.5.16/** -text
+
+# Shell entry points must remain usable after a Linux server checkout.
+/codes/common/** text eol=lf
+/codes/third_party/CMakeLists.txt text eol=lf
+/codes/TrieHI/benchmark.cpp text eol=lf
+/codes/TrieHI/source-manifest.json text eol=lf
+/README.md text eol=lf
+/.gitignore text eol=lf
+/.gitattributes text eol=lf

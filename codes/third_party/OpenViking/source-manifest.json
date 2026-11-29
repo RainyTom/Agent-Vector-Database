@@ -1,0 +1,777 @@
+{
+  "upstream_url": "https://github.com/volcengine/openviking",
+  "upstream_revision": null,
+  "upstream_revision_status": "Not verified: code/ is part of the enclosing repository, not a standalone upstream Git checkout.",
+  "enclosing_repository_snapshot_commit": "79042f7710da44d36747958dcfc061f8766bab71",
+  "identity": "Exact UTF-8 bytes of the existing code/ working-tree snapshot; SHA-256 values identify originals, independently of the enclosing commit.",
+  "modifications_to_extracted_sources": "none",
+  "purpose": "Only bundled dependencies needed by the TrieHI source closure; no full OpenViking tree.",
+  "licenses": "Original croaring/LICENSE, rapidjson/LICENSE and spdlog-1.14.1/LICENSE retained. KRL files retain their original SPDX headers.",
+  "files": [
+    {
+      "original_path": "code/third_party/croaring/LICENSE",
+      "extracted_path": "codes/third_party/OpenViking/croaring/LICENSE",
+      "sha256": "d28af9673bdf7d1fe0f6989ff9522c1c100b854ffde8bb76b3a80080d6ed6e04"
+    },
+    {
+      "original_path": "code/third_party/croaring/roaring.c",
+      "extracted_path": "codes/third_party/OpenViking/croaring/roaring.c",
+      "sha256": "9abb3b29ddc7f0f54c70fd1d10a8074d34d682626b735c6fd8aeacf39b612a63"
+    },
+    {
+      "original_path": "code/third_party/croaring/roaring.h",
+      "extracted_path": "codes/third_party/OpenViking/croaring/roaring.h",
+      "sha256": "7d6b8e48407ddce240fbca06a92d2d887da34888983c3ad1f9dd10003b34c25f"
+    },
+    {
+      "original_path": "code/third_party/croaring/roaring.hh",
+      "extracted_path": "codes/third_party/OpenViking/croaring/roaring.hh",
+      "sha256": "07115caab184bbb711e8301b6fadf74b2fdcef44faacf211af88bb75a6eac02f"
+    },
+    {
+      "original_path": "code/third_party/krl/CMakeLists.txt",
+      "extracted_path": "codes/third_party/OpenViking/krl/CMakeLists.txt",
+      "sha256": "b1d284055cfdfb732f328885930ba9c0db2973b0ef91d9dce6b3af1e6b15c409"
+    },
+    {
+      "original_path": "code/third_party/krl/include/krl_internal.h",
+      "extracted_path": "codes/third_party/OpenViking/krl/include/krl_internal.h",
+      "sha256": "f0f2feceb47e2780c24527fab9208c918f2992879fb9244fb1cbb7c6df385b7b"
+    },
+    {
+      "original_path": "code/third_party/krl/include/krl.h",
+      "extracted_path": "codes/third_party/OpenViking/krl/include/krl.h",
+      "sha256": "a4626cae4fd75c4b57cf996da4101e241d93a6090c61acc3a5876f8b3f854b6f"
+    },
+    {
+      "original_path": "code/third_party/krl/include/platform_macros.h",
+      "extracted_path": "codes/third_party/OpenViking/krl/include/platform_macros.h",
+      "sha256": "ea12a67975443037c643e54ee77005c46b25395080611adbd8717c46ebea575d"
+    },
+    {
+      "original_path": "code/third_party/krl/include/safe_memory.h",
+      "extracted_path": "codes/third_party/OpenViking/krl/include/safe_memory.h",
+      "sha256": "da9ade7632a755e2859114e6d992b49bdf9b4723dd32b202fe31423e9078d360"
+    },
+    {
+      "original_path": "code/third_party/krl/src/IPdistance_simd.cpp",
+      "extracted_path": "codes/third_party/OpenViking/krl/src/IPdistance_simd.cpp",
+      "sha256": "d65b4d107c55b99cb13dcfb2682a4b31cde613119d2298803eec1d2abfe8c666"
+    },
+    {
+      "original_path": "code/third_party/krl/src/L2distance_simd.cpp",
+      "extracted_path": "codes/third_party/OpenViking/krl/src/L2distance_simd.cpp",
+      "sha256": "9f951e8ac098090d20299dea79f32133dbc054c3d4dfc4b614f48e3e3cda774e"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/allocators.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/allocators.h",
+      "sha256": "b62e04374771247ac6c21fa17725bbfd4f9b00818cdaa1dc4152eaa672427dc6"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/document.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/document.h",
+      "sha256": "6078c0f73fe481c52ffb462dd65e701b545735f00458105a690a7beb1d0cd736"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/encodedstream.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/encodedstream.h",
+      "sha256": "34ffd580b48ae5f9c9b23101275c94687ea95b94086988f9dea275e83db5f25d"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/encodings.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/encodings.h",
+      "sha256": "a18c895c9581de34c89d2f75e533c80e5d7ae27418e898d47f91336734a7056b"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/error/en.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/error/en.h",
+      "sha256": "ebc6bccf0af638964c956852d1331d2a0f0003823e4a75cd327a2283eff8d9c3"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/error/error.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/error/error.h",
+      "sha256": "575d615fc1a2fce107a0838181b7f57478db2c3887c803a242bd6fa6e82a28e3"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/filereadstream.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/filereadstream.h",
+      "sha256": "bb63b44bf14ab7221293fe7f43f06340dc9dc12b7be93bca0ae0255910e68d68"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/filewritestream.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/filewritestream.h",
+      "sha256": "4720ca520579f2a48162ad999ebff77db1cf3a825abb2441121dacfc89acce5a"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/fwd.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/fwd.h",
+      "sha256": "623d3edfd24083a71fc7dcd2784debc1b50d795dfc085cc5429620ab7ba722a6"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/biginteger.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/biginteger.h",
+      "sha256": "2bb441cb8d926e26d18edf7d390ff2827fd00b1e6a3e8ae17506ec8e16d14e30"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/diyfp.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/diyfp.h",
+      "sha256": "13be1518dfc1ebac099eacba338d4e7479946b762ca6f23b52cfe56908e9e372"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/dtoa.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/dtoa.h",
+      "sha256": "e84b75b213066d84f8041eca5a9d488f407b24d42090928dfa0cff886721a675"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/ieee754.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/ieee754.h",
+      "sha256": "c628b4f132a703bb76c96ad68aa24a8e255ea918b3762de2b868e47bb857b5af"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/itoa.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/itoa.h",
+      "sha256": "ac91018a401d72453477ccc18e7b2eac3f27918f52ead0bb8e491bea8f87b006"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/meta.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/meta.h",
+      "sha256": "f37b3b90acacb3f638c108a4fd7c44a132054094657b84ebcce1ae65f5368c26"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/pow10.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/pow10.h",
+      "sha256": "0a33acda7f66b126381fe77a0099b7ceb9096245572a67aabad858923c3bc9a1"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/regex.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/regex.h",
+      "sha256": "66084dfb6909871efb96175771f5cdb2729cf605d972c4430c0cc679332e07db"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/stack.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/stack.h",
+      "sha256": "66346580a623fc8c9e780cbb062a013a6f7845ef9623f08e16b036ac54eddf95"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/strfunc.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/strfunc.h",
+      "sha256": "808ef5a776d67b68f2d6b22805981b4e67afa940ca181076764e287b238e99d1"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/strtod.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/strtod.h",
+      "sha256": "3b98383c962b441ddcb7e0ccfc345df99b5153c80bc80bef7a330d204d36be62"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/internal/swap.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/internal/swap.h",
+      "sha256": "93b2744bcb66b8e12400a150b279c25f6bcefc8f478f27f9c4516ff874a5445e"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/istreamwrapper.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/istreamwrapper.h",
+      "sha256": "e033232364a2fd92eb991951c4eff2a7bf6289cc3bebce9c245d396b6a158b4c"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/LICENSE",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/LICENSE",
+      "sha256": "55972017b8f8bffee8922b5be4ba582ac401a3b70b5e62a4b8fbea56342b0500"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/memorybuffer.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/memorybuffer.h",
+      "sha256": "0cbf915253c5c09fd5899d8f3f5bc9a4553e33cfc56fff4cfedeee9412084bbe"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/memorystream.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/memorystream.h",
+      "sha256": "e56adce9fc3d4655c0308e9410a292629a3f76a045f3de552cc79dbdbc492c70"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/msinttypes/inttypes.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/msinttypes/inttypes.h",
+      "sha256": "f478d3d2c8827aa29d826c89570819720c413cd14d298e8cefcabe6e218cba7c"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/msinttypes/stdint.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/msinttypes/stdint.h",
+      "sha256": "fcb37b41a2b1ebfa3fc54cf1529b31999b00535f57f0bb8ed9eb148f991cd6bf"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/ostreamwrapper.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/ostreamwrapper.h",
+      "sha256": "60bf54e076b9f4756171089518eb264810c75ccbaade2fca98a5a6209eccb60d"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/pointer.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/pointer.h",
+      "sha256": "81e1def85c7bdbd02a7987257b930682fb0062a5f2b3b9244520bad18e0334a3"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/prettywriter.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/prettywriter.h",
+      "sha256": "9a3787a297052b91fa70454bb524eb1ae2793c7eb799dd1f3fe9e1819321dd49"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/rapidjson.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/rapidjson.h",
+      "sha256": "b579524df49e5acaa9f4b4b29680a08c9df82ad5f95dc35eb284929b1fba277d"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/reader.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/reader.h",
+      "sha256": "87ea3028cf645632fd533471ccab657422cdb539cc7d39d50f3a2218aba6b3a0"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/schema.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/schema.h",
+      "sha256": "fe65f558a0b55b99761d1aed28ad03713cd9fd70857b6765ee04a5ea0c8bbb8b"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/stream.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/stream.h",
+      "sha256": "82bb0397643bcf48bbb5cfb2df82d98bb95148b1a963b1e8ff50cdefb7d07035"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/stringbuffer.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/stringbuffer.h",
+      "sha256": "a2e90d9adcc556e9489ce9690873d179651990ff357281a4459a23bd1278eb1c"
+    },
+    {
+      "original_path": "code/third_party/rapidjson/writer.h",
+      "extracted_path": "codes/third_party/OpenViking/rapidjson/writer.h",
+      "sha256": "6dece4c09947703f2fc4034679e14620f53eb3f570835360a5d4bd90c3ef93e0"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/async_logger-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/async_logger-inl.h",
+      "sha256": "7fb2c637894d68044035e61cea4d13b2ae71bbb23c073f25d2456764d047f348"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/async_logger.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/async_logger.h",
+      "sha256": "9cdc36fa059fd1634b398661dd823912e2dea17d0ba756390f3694e7e2fbf9d4"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/async.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/async.h",
+      "sha256": "3d3ed2f7ba993f989110a07aa49ca64cd3503dded2bb238b6ca42c67ea560fc7"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/cfg/argv.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/cfg/argv.h",
+      "sha256": "94d9ce15e155818644e1f468d57144ee0d3674ca9f964a8f939d50e509fd4463"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/cfg/env.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/cfg/env.h",
+      "sha256": "e359120e97bc33f954e790c3ede682c82f37716d3f39402d2b5a0b135db779ff"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/cfg/helpers-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/cfg/helpers-inl.h",
+      "sha256": "e12682aa4a33c5c245663b6420a08f1037d6d049bf71bbf7beb7afd2d0ed792c"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/cfg/helpers.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/cfg/helpers.h",
+      "sha256": "60e670c4db09b2deea3a5c06ca0ec90d7b4df64b282b567060d410016961735b"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/common-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/common-inl.h",
+      "sha256": "743f66652a6e706a9c3d8005f14baf7a2243027d7c5781feabf990de2870393c"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/common.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/common.h",
+      "sha256": "932754b433935e50d09f60324d305ddcd1769281723c09ccad1e60e73606dc20"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/backtracer-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/backtracer-inl.h",
+      "sha256": "da83d208b8e3e9f31e5afa14d1b98011a589247cdaa39bfd2a4e291dc72c1bc4"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/backtracer.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/backtracer.h",
+      "sha256": "d86cee17920337eae77381c5d08855120822aa57f5d677ab2a0d5a6ff779dd24"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/circular_q.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/circular_q.h",
+      "sha256": "d36a4e64cfd0d905503b60d4870535f9c7e114eba129a8695a0ebe0501414827"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/console_globals.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/console_globals.h",
+      "sha256": "3cc3ad32dbeb007d6de98a6b33180efa137c3b885be4d410eb597f7c8fe620de"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/file_helper-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/file_helper-inl.h",
+      "sha256": "199843d34fc1ce4b5b5e4a0e4ebe58d6f3f9ae898447eed6620fdbe9b2ccdbc9"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/file_helper.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/file_helper.h",
+      "sha256": "b01c8ae2f0e0b09c3702067e524273d308b808738a7de250b6cd7bf2d1213c52"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/fmt_helper.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/fmt_helper.h",
+      "sha256": "492ab7a618953d5545366045e50bc5780c0fe88074332274c24db6555c9c9f3b"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/log_msg_buffer-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/log_msg_buffer-inl.h",
+      "sha256": "f273a47e232e69c003bb5582a46334a5c00f931bb71029216f67c55fa504db4d"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/log_msg_buffer.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/log_msg_buffer.h",
+      "sha256": "443c1c83a88808788d543bf43e5dc2db408d37af6bb8534ed557e2b78583cf16"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/log_msg-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/log_msg-inl.h",
+      "sha256": "f9bd404760d826c9ea436b43b696b69c5a7609b772c43d88a03dfbc89d01578d"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/log_msg.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/log_msg.h",
+      "sha256": "56204baa698c2357d40f522d9c507cfb86f73a45288aab91b750c31117dfdc98"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/mpmc_blocking_q.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/mpmc_blocking_q.h",
+      "sha256": "142a256fcb6408e40c185f6730a7f03e51c9bf1729d450d87164a0222228c204"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/null_mutex.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/null_mutex.h",
+      "sha256": "61adb31ad34f9338494225e2ea08e461f91ab016d5ee075fd0aae8dd9c5e079f"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/os-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/os-inl.h",
+      "sha256": "2e16d01af0549b2d668d11c23710464568535dda2f99b84f1ede4e6e70f2ae2d"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/os.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/os.h",
+      "sha256": "ef4634851b2b21edfc8ab6a614a1f3ac7f4d386e0251c9b48516d175ca57e14c"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/periodic_worker-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/periodic_worker-inl.h",
+      "sha256": "912b5b2ec4c22f98fab3df544aa51f96be3528f80fb75ef283fe0ac01c66ba35"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/periodic_worker.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/periodic_worker.h",
+      "sha256": "b45dd99a965a99c9aaa912f1306a8bad9d7e8dce7c6a75e391f391338e94c46e"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/registry-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/registry-inl.h",
+      "sha256": "babcaa8c875dd4138ee34477c311fe0aa07b949bbea40fcb115f8b152669f0f6"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/registry.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/registry.h",
+      "sha256": "4e0e64320c115ade716b6bdd76ee2f475b540b9954209ea00e1b0e602d0ae009"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/synchronous_factory.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/synchronous_factory.h",
+      "sha256": "a5b345a5cfd5512da7748c0c0f00dac6fe8cfff7f285dfe670733d969c42410f"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/tcp_client-windows.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/tcp_client-windows.h",
+      "sha256": "544a7b8e9c6168eca4097cbb828648bdd593bd83e8453af63455dd9be66dfed3"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/tcp_client.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/tcp_client.h",
+      "sha256": "e75322dc060e99e7f0af3626e068b9cfac65b05e9abad7d91318950e0e1974aa"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+      "sha256": "40a52f241d2f3abc1201626c8cfa4cb15fd109d3c6db5ab465f4045cc09d5027"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+      "sha256": "5bb4e617ee3293300d11970d90d491fb8d4476e760f66345494aa0c53cd0b05e"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/udp_client-windows.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/udp_client-windows.h",
+      "sha256": "4f23ac12be476586725f4a589f56d47abc6a5674c4a4cb231ce2e83d94a23d82"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/udp_client.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/udp_client.h",
+      "sha256": "6c35ae5f8e1a18e8c952d5ebc48712dc6ac03f72b08f220904515dac2ae6ffba"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/details/windows_include.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/details/windows_include.h",
+      "sha256": "2cd552b222955adea8d908f54d028b77f9d5ec228a4a184fea00caedc0c29513"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bin_to_hex.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bin_to_hex.h",
+      "sha256": "e7ceb7b7a47c76a06ff573a2c16dc5ac4f9f840613adcd7083bee44edf57c53c"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/args.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/args.h",
+      "sha256": "89e72e1bc8acb2a06a998bcdf2f6d13b8f8b53eefd8f065465dd6628662f3093"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/chrono.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/chrono.h",
+      "sha256": "b43b8c8cb3cf3e2fe794b74451b97d9adb8ea1e0ad91ee01a5ed8cba70d84267"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/color.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/color.h",
+      "sha256": "5080626e905ea0e9c38f573b0b102fa46b4fd88745ecc8fcc1353734fe6b9f8b"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/compile.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/compile.h",
+      "sha256": "b0091384fa2e294f2977612bc89ef0246a2928ba34aa7bd4f78d488362b715f0"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/core.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/core.h",
+      "sha256": "3cedd45ce51e1af96cd7e882fb57c84bd1d8dddfaf363f78ec8551b50e84f82f"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/fmt.license.rst",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/fmt.license.rst",
+      "sha256": "4e79fcc686dacf1a83eeddf1813ce28bbac5bd67a8b067d740c8fcd8c8405e1d"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/format-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/format-inl.h",
+      "sha256": "9a74236c325289662b6cefefc05cc08c1755d372fb25d20f85b012687c171f32"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/format.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/format.h",
+      "sha256": "646740ccb41cf931d1aeed50fb761264cde25e8769e2add93991c7bdf17573cc"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/locale.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/locale.h",
+      "sha256": "81e4af16a1c77f4e307e77f005e9cc134fb493725b9a5dc7a44699956bb0c43c"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/os.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/os.h",
+      "sha256": "ca0970a93eec7627a0dc9bd27e087c603293cc39d8058e8f56e4ddd434a11521"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/ostream.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/ostream.h",
+      "sha256": "5780157352913304ee477a8d9d945b18184dac4caabe8ebfe679fc385b1fe21a"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/printf.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/printf.h",
+      "sha256": "5938256a0375a84e8ea5debddeb0e6946ecd65fafc15242961b930e62086b4ec"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/ranges.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/ranges.h",
+      "sha256": "475c983347e191077571513397af40a89eb05dcf2942ed14bec96db2b7d004fa"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/std.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/std.h",
+      "sha256": "8385919732c4d644a346cd5322bd16ccf5f5532ef8e4fc148daf90f74ba62e9d"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/bundled/xchar.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/bundled/xchar.h",
+      "sha256": "2bcb1572cb9d486529ce58ff50c5e9108f9b218b918e19c24fd6ba2d7bfb0314"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/chrono.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/chrono.h",
+      "sha256": "7336c8a21c00ae67f0c3e0bf810c91b869e6b0fbb977664abb53ea800e8d9591"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/compile.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/compile.h",
+      "sha256": "8ba34873bb9d509ec9d04e6ee7fd1dedb9737334a08088fbb9a3b0b36c1358c5"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/fmt.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/fmt.h",
+      "sha256": "937cbf78cbf19d51afe487aebd7eb5b700255dca450ba0cbec82ec6ae02dd802"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/ostr.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/ostr.h",
+      "sha256": "0a9fce88dd3e241fa45be381b46da0a5a81a984bc45ca0460612875c0edd2ec4"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/ranges.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/ranges.h",
+      "sha256": "f9745f28ab193d6df64a3e8b5f15a8daf9920dc563e2c3b65c868e252187f73d"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/std.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/std.h",
+      "sha256": "0829bde31f6a09eea7ad27934df3a6e2bd74eff5e842b1708821c18cf84061d1"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fmt/xchar.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fmt/xchar.h",
+      "sha256": "0329686871fa9bcec09f84487cba63d1571115bf3e354c2b461980a05268551f"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/formatter.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/formatter.h",
+      "sha256": "b5f6397006c597b7ea49d26ac2feed2d642678527c31a09773653b9f1880114d"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/fwd.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/fwd.h",
+      "sha256": "3492172330cad993508944768bb33491fec90b766b1ae6d02d7e21322974b7f4"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/logger-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/logger-inl.h",
+      "sha256": "69b4e48855f8320dcf70cff536a29fee50aa0848577f92f4df2ce937eb3f584a"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/logger.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/logger.h",
+      "sha256": "aa69a25b18c54d6ae2c703354b53f50b94e1404a4e26ddc013c8e1f9c5fcf788"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/mdc.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/mdc.h",
+      "sha256": "9c71f649edf1b8fc60b8fb910f3cc16b02470c1fdaa871c23c9b338e4df7542a"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/pattern_formatter-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/pattern_formatter-inl.h",
+      "sha256": "6c64a1bc20647e4d350113f4618ac933a01bfcffa36e5fce847def3db6310b99"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/pattern_formatter.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/pattern_formatter.h",
+      "sha256": "84c8a189aeb3ef988633da816a70609ce88285c713f50c51b6a024ba621196a2"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/android_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/android_sink.h",
+      "sha256": "5558a168c6c543e4883d92a1a08e066d2e61488a14a71e1d897c415f5c8050c9"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/ansicolor_sink-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/ansicolor_sink-inl.h",
+      "sha256": "0cef02c0c64cbecfb99ff265d0a34be91571ac5eb6684fef3f5b03f780280a4c"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/ansicolor_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/ansicolor_sink.h",
+      "sha256": "e27d7e2a796b0b7e93a67615eba48363d1ad68a3a6dea5c42afbed47d5a2072f"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/base_sink-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/base_sink-inl.h",
+      "sha256": "dfa1cdf04870739bc761efb7fb9f4f6355b89dfa504d1cefda5705600c2648d4"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/base_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/base_sink.h",
+      "sha256": "edb588c106f5bd0a3b694b43bcd0c30dcc1d891c9823582fb0c5cd12cac49f31"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/basic_file_sink-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/basic_file_sink-inl.h",
+      "sha256": "5adb365937174f0518e989aa5ae2a1254d384845889fbc1a02aa249430e40a80"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/basic_file_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/basic_file_sink.h",
+      "sha256": "15b6acd5a4f9215bb6aad49beb283af253bbc4e6fdc7fbb083ee06d270d18469"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/callback_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/callback_sink.h",
+      "sha256": "44772603eb89622ea3781c70171d3bb2c33b05cc9c3f4962fbb9d14913ddef20"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/daily_file_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/daily_file_sink.h",
+      "sha256": "7c42e65a7504e26cf4eea6dfe44c252f5af1ce279c7271cb836b3f0e2333a657"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/dist_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/dist_sink.h",
+      "sha256": "b9918dc1bd1e2273ff5c578c0d4b0820e56205f422747fa8934f1cf087e1513d"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/dup_filter_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/dup_filter_sink.h",
+      "sha256": "d80f4a5620420e8938f68f9442c4ab7c173baf46870c5a0f4e813412abd31dd9"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/hourly_file_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/hourly_file_sink.h",
+      "sha256": "4944bc771610b5e4732790e8cd93d99b701915351aa2d1d85e03bd33848fd378"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/kafka_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/kafka_sink.h",
+      "sha256": "279a8a50875daf8b34ceabdca3ebe0cb0b2a937f2b2f0cbf2b4850c38691eee2"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/mongo_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/mongo_sink.h",
+      "sha256": "067d7fe56c94d081eeb9db22cc3e2620e4787ba9b15af3f2f6cc9a54c49bce15"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/msvc_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/msvc_sink.h",
+      "sha256": "d4891bb1ba36fba77adf696ab10dfb9830d7b64a2d82ec53b993da335961d45b"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/null_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/null_sink.h",
+      "sha256": "a1b24e8e771c278b0a20343d7562f68e52b56d9903cc0b4a7dcb798f197fbc1d"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+      "sha256": "efc9af9fd7492ae4ebffae0ffea1f5256db328ac59c72013494adbcc577a507c"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/qt_sinks.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/qt_sinks.h",
+      "sha256": "0d239b12f21c4b2bc1424e6f80e13ef7b60731b7c12114de6c70d6964a7d741b"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/ringbuffer_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/ringbuffer_sink.h",
+      "sha256": "86dd22f2a9689cc383490cf7e35a6f45705e703d67a5821d1fad112bd253f469"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/rotating_file_sink-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/rotating_file_sink-inl.h",
+      "sha256": "699c6b988e04b7ca5d7e458063fe4b6a6a9885049a165ba1397c733d398bddce"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/rotating_file_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/rotating_file_sink.h",
+      "sha256": "69b9ed9dcb26ab85e382efb913ed0bacd71cb7d5e87b3b3ac4bf23f3c9613f06"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/sink-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/sink-inl.h",
+      "sha256": "6db37af7e4d2c42fa49737e2c6fb6636c3cd2e4c69c52a4f1291ac30f8c79856"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/sink.h",
+      "sha256": "28ed738ed6946ce36470001b868163c6b7fec085ed93e63fb7d0b35b8ea43e42"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/stdout_color_sinks-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/stdout_color_sinks-inl.h",
+      "sha256": "327145c2afe80b3864608e246bba23aff863ff419d48201e8ac13b9bff850f41"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/stdout_color_sinks.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/stdout_color_sinks.h",
+      "sha256": "b004eac3fc96956d1b3534fe0b7f4759edf7f6519a57fcb2ddbe85b91f156811"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/stdout_sinks-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/stdout_sinks-inl.h",
+      "sha256": "9ce01aeef63541c9ede4e82aa7cecda814ed4c74047d1de7afe79a39db299e1b"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/stdout_sinks.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/stdout_sinks.h",
+      "sha256": "437e9f50e37442c40bb4fa3e8cce7ef9a619c1426de2968374c7011dda9d8186"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/syslog_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/syslog_sink.h",
+      "sha256": "f1192ecfc58ed3c0feb8f5fa207408a65c5b0091ec875860aa7ef0fe0a5751ee"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/systemd_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/systemd_sink.h",
+      "sha256": "6b14101d7766e5032b1bf9d23e0752c67ab0b5714f5821ede18c77d13812b62b"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/tcp_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/tcp_sink.h",
+      "sha256": "a71e9386332faa1c6190f1d8f0a7d0bcb95acf0338d597469fd764fe3c77cc17"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/udp_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/udp_sink.h",
+      "sha256": "79a787e56f03aefeb3645a5b608c982375bd2b9b04a3b429c1ef9413a03045d3"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/win_eventlog_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/win_eventlog_sink.h",
+      "sha256": "a373fbfd2a8d3799499649fec00d242770ed10cfc1ee45f07aa3d490d6a033a3"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/wincolor_sink-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/wincolor_sink-inl.h",
+      "sha256": "336e53a13629e4fbea50e4a84fb25a5b4ddca6d26e7f04f2541e32e39ac9c92b"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/sinks/wincolor_sink.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/sinks/wincolor_sink.h",
+      "sha256": "a71351347a5f82ed0d2d68f37c228cc113b292ac7b7fbdb06acf8740b5e96340"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/spdlog-inl.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/spdlog-inl.h",
+      "sha256": "001e5834fba13c4f3f0214934fb80db9138db33374345082b6fb9f014e44ef67"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/spdlog.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/spdlog.h",
+      "sha256": "00e0bcc8a48a8c823d045152a769de42ffb3c5fecfa460a7285c2f808620e091"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/stopwatch.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/stopwatch.h",
+      "sha256": "9444d69d395c2498b337442f49f84d40f09c6fa9814ab843f3424a12cc773afe"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/tweakme.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/tweakme.h",
+      "sha256": "5fcb1856668bf4bf19a59a4a5be6b777466f9967b10ec2ce5c1d9a32121b06f0"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/include/spdlog/version.h",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/include/spdlog/version.h",
+      "sha256": "b8c327eafa2d744f0e6e698623b6ba1644b128b28ccd35e880a7102fe3bbbe20"
+    },
+    {
+      "original_path": "code/third_party/spdlog-1.14.1/LICENSE",
+      "extracted_path": "codes/third_party/OpenViking/spdlog-1.14.1/LICENSE",
+      "sha256": "4ccecab18d1ff0b61174fe3d6c430541625d3ddb865b0d5887db296f883c76e7"
+    }
+  ]
+}

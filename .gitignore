@@ -10,11 +10,6 @@ build/
 *.exe
 *.o
 
-# exp2 三臂实验大件（可由 exp2_build_bins / buildindex / knng 重生成）
-codes/dsq-bench/exp2/irangegraph/data.bin
-codes/dsq-bench/exp2/irangegraph/index.bin
-codes/dsq-bench/exp2/irangegraph/smoke/
-codes/dsq-bench/exp2/rnsg/runs/**/*.graph
-exp2-run/
-codes/dsq-bench/exp2/rnsg/labels.json
-codes/dsq-bench/exp2/irangegraph/query.bin
+# Generated datasets, native indexes, logs, curves and smoke fixtures stay local.
+/results/
+/datasets/

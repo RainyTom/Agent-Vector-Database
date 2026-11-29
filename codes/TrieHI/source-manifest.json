@@ -1,0 +1,228 @@
+{
+  "upstream_url": "https://github.com/volcengine/openviking",
+  "upstream_revision": null,
+  "upstream_revision_status": "Not verified: code/ is part of the enclosing repository, not a standalone upstream Git checkout.",
+  "enclosing_repository_snapshot_commit": "79042f7710da44d36747958dcfc061f8766bab71",
+  "identity": "Exact UTF-8 bytes of the existing code/ working-tree snapshot; SHA-256 values identify originals, independently of the enclosing commit.",
+  "modifications_to_extracted_sources": "none",
+  "license": "AGPL-3.0; original code/LICENSE preserved as LICENSE",
+  "core": [
+    "src/index/detail/scalar/bitmap_holder/dir_index.h",
+    "src/index/detail/scalar/bitmap_holder/dir_index.cpp",
+    "src/index/detail/scalar/bitmap_holder/bitmap.h",
+    "src/index/detail/scalar/bitmap_holder/bitmap.cpp",
+    "src/index/detail/vector/common/bruteforce.h"
+  ],
+  "linked_translation_units": [
+    "src/index/detail/scalar/bitmap_holder/bitmap.cpp",
+    "src/index/detail/scalar/bitmap_holder/dir_index.cpp",
+    "src/index/detail/meta/vector_index_meta.cpp",
+    "src/index/detail/vector/sparse_retrieval/sparse_datapoint.cpp",
+    "src/index/detail/vector/sparse_retrieval/sparse_row_index.cpp"
+  ],
+  "reference_only_translation_units": [
+    "src/index/detail/scalar/bitmap_holder/bitmap_field_group.cpp",
+    "src/index/detail/scalar/bitmap_holder/ranged_map.cpp"
+  ],
+  "callchain": {
+    "directory": "DirIndex::add_key -> leaf_bitmap_ bindings; get_merged_bitmaps -> collect_bitmaps_recursive -> Bitmap::FastUnion",
+    "vector": "BruteforceSearch::add_point -> get_offset_by_label -> Bitmap::Set; BruteforceSearch::search_knn(query,k,&bitmap,nullptr,labels,scores)",
+    "reference": "src/index/detail/scalar/bitmap_holder/bitmap_field_group.cpp:311-328,457-486",
+    "persistence": "Native BruteForceMeta save_to_file/init_from_file; BruteforceSearch save/load; Bitmap SerializeToString/ParseFromString; DirIndex serialize_to_stream/parse_from_stream, then add_key rebinding as in native FieldBitmapGroup loader."
+  },
+  "implementation_identity": {
+    "directory": "Original leaf-bitmap DFS + FastUnion, not per-node Inc aggregation.",
+    "vector": "Original exact BruteforceSearch; no shared exact_topk and no HNSW adapter.",
+    "pg_ivf": "No PG/IVF implementation in this extracted closure. It is not an ANN reproduction.",
+    "parallelism": "Serial invocation of original mutation APIs; original source thread-safety is unchanged.",
+    "ef": "Ignored; benchmark records ef=0, exact=true and one execution configuration.",
+    "empty_and_small_scopes": "Passed to original search_knn filter API with requested k, without fabricated or padded results."
+  },
+  "files": [
+    {
+      "original_path": "code/LICENSE",
+      "extracted_path": "codes/TrieHI/LICENSE",
+      "sha256": "b029596ff001f68b01bc366d5534bc8fbbc593fa071ab754c4aee63b98f512f5"
+    },
+    {
+      "original_path": "code/src/common/ann_utils.h",
+      "extracted_path": "codes/TrieHI/src/common/ann_utils.h",
+      "sha256": "65b871a880db60f1fb7aaf18a67f043914574c76d0bdde48a936b0b34bb10eda"
+    },
+    {
+      "original_path": "code/src/common/io_utils.h",
+      "extracted_path": "codes/TrieHI/src/common/io_utils.h",
+      "sha256": "7b5d283d6b2dd45ff40a0226abe36402f7ca5af2a128467c64902f5c3126d420"
+    },
+    {
+      "original_path": "code/src/common/json_utils.h",
+      "extracted_path": "codes/TrieHI/src/common/json_utils.h",
+      "sha256": "2897a93a617d96bdbdfe839deb9630e955b51e6d23d0a29c75f99afede52b8ba"
+    },
+    {
+      "original_path": "code/src/common/string_utils.h",
+      "extracted_path": "codes/TrieHI/src/common/string_utils.h",
+      "sha256": "df437b4d1f621219cf0f924c39a223aeb4c991527990078fa48c4e2199212b31"
+    },
+    {
+      "original_path": "code/src/common/zip_sort.h",
+      "extracted_path": "codes/TrieHI/src/common/zip_sort.h",
+      "sha256": "8b354c0df6554e28d6c946d37565b73cf2e74e08e10edfaada36879bdc76a8aa"
+    },
+    {
+      "original_path": "code/src/index/detail/meta/bruteforce_meta.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/meta/bruteforce_meta.h",
+      "sha256": "338cd0b029b28f999fe47abe31a5c86c4e7d4470c0f2e71a351cd0154c719cde"
+    },
+    {
+      "original_path": "code/src/index/detail/meta/vector_index_meta.cpp",
+      "extracted_path": "codes/TrieHI/src/index/detail/meta/vector_index_meta.cpp",
+      "sha256": "cb44b9bf26ac64962516dbf065f5ffbc40c56d389651f08428067bd753bbfcd9"
+    },
+    {
+      "original_path": "code/src/index/detail/meta/vector_index_meta.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/meta/vector_index_meta.h",
+      "sha256": "75e0c79defa162cb312542744a324c3bde1478a7af79211d38a310f50db814f6"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/bitmap_holder/bitmap_field_group.cpp",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/bitmap_holder/bitmap_field_group.cpp",
+      "sha256": "c02b6bb2405836d1022277f8f8c37f304acaf6115a15714e87424a9a99347da3"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/bitmap_holder/bitmap_field_group.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/bitmap_holder/bitmap_field_group.h",
+      "sha256": "9ca0c8098e6dd47690c501f539ef143299547d778424272e59a0cad6e88741db"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/bitmap_holder/bitmap_utils.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/bitmap_holder/bitmap_utils.h",
+      "sha256": "6b78a54c1022b1f7523c2b503ff10426a23518e8a9a05dc769c71b6e01af5311"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/bitmap_holder/bitmap.cpp",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/bitmap_holder/bitmap.cpp",
+      "sha256": "824bc673545ce1b4f19dd7836454a2cba1313efea94c5bbf8f4beefe9ab7649e"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/bitmap_holder/bitmap.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/bitmap_holder/bitmap.h",
+      "sha256": "28a0442b6e7c8cc4f762cab4bfc612f43856d4c358c55c78339477ba1c1d1288"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/bitmap_holder/dir_index.cpp",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/bitmap_holder/dir_index.cpp",
+      "sha256": "cedb32f30caba102db8a2ab3a004202744be63bbecfbdf1b5669345b102b276b"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/bitmap_holder/dir_index.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/bitmap_holder/dir_index.h",
+      "sha256": "32e15c4ca4ba9c4138fac8f7ae51f624295b355b00b2c6cef408dfd233505d8b"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/bitmap_holder/ranged_map.cpp",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/bitmap_holder/ranged_map.cpp",
+      "sha256": "ebc29df948cf6f5c7173bfe5d2e7732f6e1d65be4b33cfef98cef4ceb9044f1d"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/bitmap_holder/ranged_map.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/bitmap_holder/ranged_map.h",
+      "sha256": "0f72182a0fd36ade591c409cc7f601294e4d6ee921d822ed3794d8939d0fde3f"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/filter/filter_ops.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/filter/filter_ops.h",
+      "sha256": "8dd375251c916fd3c48aa1e360bf18b3d639419d62a10fed642e4e40f25de80c"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/filter/op_base.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/filter/op_base.h",
+      "sha256": "3e243f71da45927b4f45e63d85672f3d428ae4ed334e86efbcebc4fed0a7e5a3"
+    },
+    {
+      "original_path": "code/src/index/detail/scalar/filter/sort_ops.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/scalar/filter/sort_ops.h",
+      "sha256": "f49070a1b312beb7eb082584f8aebdbc3decff57b904a2b85322f2a8e494694e"
+    },
+    {
+      "original_path": "code/src/index/detail/search_context.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/search_context.h",
+      "sha256": "44f123ab63b866d41f685800e6b98d4bb31287a324cadfda037c4917c6e95613"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/common/bruteforce.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/common/bruteforce.h",
+      "sha256": "bf4d8ec6cac025229d3305476088cd23e27ed8d49c2f9b677bfc98025d4dc347"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/common/quantization_int8.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/common/quantization_int8.h",
+      "sha256": "d08071801c199f6a3ebf83908d8eab4f27ba3b41409c49b51451df04c57a6e39"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/common/quantizer.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/common/quantizer.h",
+      "sha256": "0614ceb7e0e45fdecc13610bf3003d2c8f57c54258c14b195e787be0d2b3de89"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/common/space_int8.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/common/space_int8.h",
+      "sha256": "1d756511d41a340d46ef4ee5521eeaad0d624dc901cf831ac60f05ead09f317c"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/common/space_ip.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/common/space_ip.h",
+      "sha256": "4821384700858e89e8e1801012da2d5c704a79f7004a6e7108b2c0cb7173673d"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/common/space_l2.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/common/space_l2.h",
+      "sha256": "52dcb8da43748c990891e8c77c65bf056abae92e7680d647d82030fc52764455"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/common/vector_base.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/common/vector_base.h",
+      "sha256": "6ceceea4540b628777a4a3b1f033980b3fbd2d7247c2f2974af621788756002a"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/sparse_retrieval/common.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/sparse_retrieval/common.h",
+      "sha256": "688ad428ea8264c5c902477f220bcd5dd9ede306dd5867f58010c1e0d0d8d87d"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/sparse_retrieval/sparse_data_holder.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/sparse_retrieval/sparse_data_holder.h",
+      "sha256": "3c7b69464772ac7588f7aa45f5a852b6b7cbdf581c630bccbfa6d7b45c79b909"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/sparse_retrieval/sparse_datapoint.cpp",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/sparse_retrieval/sparse_datapoint.cpp",
+      "sha256": "6edcfcd995b3ee29df1ce5be6e7b3d9e59a81a02929c79f842d5fd4a8681369e"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/sparse_retrieval/sparse_datapoint.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/sparse_retrieval/sparse_datapoint.h",
+      "sha256": "5e7469f68b1f92fe849d15508ce6df17230f98ba9ab099e11b740379c341b867"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/sparse_retrieval/sparse_dataset.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/sparse_retrieval/sparse_dataset.h",
+      "sha256": "015e786c2189c58247f745a5e1f5805df79aad4ab9064732ba55a153fd8bb77b"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/sparse_retrieval/sparse_distance_measure.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/sparse_retrieval/sparse_distance_measure.h",
+      "sha256": "a42bdc16934c6eae1a0ee0651223b90e1265d22cc394ddb3169c55491bb34358"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/sparse_retrieval/sparse_row_index.cpp",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/sparse_retrieval/sparse_row_index.cpp",
+      "sha256": "667768c097b3351aeda678fdb3844a1b669a906519dcdd43bd09a775b8e41a96"
+    },
+    {
+      "original_path": "code/src/index/detail/vector/sparse_retrieval/sparse_row_index.h",
+      "extracted_path": "codes/TrieHI/src/index/detail/vector/sparse_retrieval/sparse_row_index.h",
+      "sha256": "8dd4b00a3cbd7705f788b8cee187a44f3db36315ff261be964fcfff937555895"
+    }
+  ]
+}

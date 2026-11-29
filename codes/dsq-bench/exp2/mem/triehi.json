@@ -1,1 +1,0 @@
-{"arm": "triehi", "peak_gb": 17.5, "build_s": 918.2, "trie_build_s": 14.3, "hnsw_build_s": 903.9, "threads": 16, "M": 16, "efc": 200, "ef_grid": [400, 200, 100, 50, 20, 10], "exact_limit": 4096, "method_counts": {"-1:ann": 2538, "0:exact": 516, "-1:exact": 198, "0:ann": 12}}
