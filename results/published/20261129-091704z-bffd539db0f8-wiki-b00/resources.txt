@@ -22,3 +22,27 @@
 	Signals delivered: 0
 	Page size (bytes): 4096
 	Exit status: 0
+=== irangegraph build+search (GNU time) ===
+	Command being timed: "build/dsq_irangegraph --config results/runs/20261129-091704z-bffd539db0f8-wiki-b00/config.json --data results/prepared/wiki-20261129-091704z-bffd539db0f8/base.bin --queries results/prepared/wiki-20261129-091704z-bffd539db0f8/queries.bin --workload results/prepared/wiki-20261129-091704z-bffd539db0f8/workload.json --index runs/20261129-091704z-bffd539db0f8-wiki-b00/index/irangegraph.index --mode all --output runs/20261129-091704z-bffd539db0f8-wiki-b00/search/irangegraph.csv --threads 16 --M 16 --ef-construction 200 --repeats 3 --efs 100,200,400"
+	User time (seconds): 13787.01
+	System time (seconds): 55.33
+	Percent of CPU this job got: 211%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:49:05
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 24313136
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11415376
+	Voluntary context switches: 784865
+	Involuntary context switches: 1917371
+	Swaps: 0
+	File system inputs: 136
+	File system outputs: 4334368
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

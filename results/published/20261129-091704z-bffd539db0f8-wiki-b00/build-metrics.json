@@ -57,5 +57,58 @@
     ],
     "vector_execution": "native exact float32 squared L2",
     "warmup": 0
+  },
+  "irangegraph": {
+    "M": 16,
+    "arm": "iRangeGraph",
+    "build_s": 6374.619799149036,
+    "build_threads": 16,
+    "compiler": "15.2.0",
+    "compiler_flags": "GCC:-O3,-march=native,-DNDEBUG",
+    "conversion_s": 0.0,
+    "data_load_s": 56.75150126004219,
+    "data_rows": 1941679,
+    "ef_construction": 200,
+    "exact_fallback": false,
+    "implementation": "original iRangeGraph_Build / iRangeGraph_Search",
+    "index_load_s": 13.193769128084183,
+    "k": 10,
+    "memory_stage": "process_peak_after_build",
+    "metric": "squared_l2",
+    "peak_rss_gib": 23.186813354492188,
+    "query_threads": 1,
+    "repeats": 3,
+    "rng": "author wall-clock seeded default_random_engine; --seed is not applied",
+    "rnsg": {
+      "ef_max": 200,
+      "knng_k": 128,
+      "range_step": 1500,
+      "trunc_size": 64
+    },
+    "search_efs": [
+      100,
+      200,
+      400
+    ],
+    "seed": 0,
+    "threads": 16,
+    "tiers": [
+      {
+        "M": 16,
+        "ef_construction": 100,
+        "max_rows": 100000
+      },
+      {
+        "M": 32,
+        "ef_construction": 200,
+        "max_rows": 1000000
+      },
+      {
+        "M": 64,
+        "ef_construction": 400,
+        "max_rows": 2147483647
+      }
+    ],
+    "warmup": 0
   }
 }
