@@ -1,0 +1,14 @@
+{
+  "threads": 16,
+  "k": 10,
+  "seed": 0,
+  "warmup": 0,
+  "repeats": 3,
+  "search_efs": [100, 200, 400],
+  "tiers": [
+    {"max_rows": 100000, "M": 16, "ef_construction": 100},
+    {"max_rows": 1000000, "M": 32, "ef_construction": 200},
+    {"max_rows": 2147483647, "M": 64, "ef_construction": 400}
+  ],
+  "rnsg": {"knng_k": 128, "range_step": 1500, "ef_max": 200, "trunc_size": 64}
+}

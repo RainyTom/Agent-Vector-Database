@@ -1,0 +1,61 @@
+{
+  "triehi": {
+    "M": 0,
+    "ann": false,
+    "arm": "TrieHI",
+    "build_parallelism": "serial native mutation APIs",
+    "build_s": 5.82669026017189,
+    "build_threads": 1,
+    "compiler": "15.2.0",
+    "compiler_flags": "GCC:-O3,-march=native,-DNDEBUG",
+    "data_rows": 1941679,
+    "directory_algorithm": "leaf_bitmap DFS, not per-node Inc aggregation",
+    "ef_construction": 0,
+    "ef_ignored": true,
+    "implementation": "OpenViking DirIndex + Bitmap::FastUnion + BruteforceSearch",
+    "k": 10,
+    "memory_stage": "process_peak_after_build",
+    "metric": "squared_l2",
+    "official_pg_ivf": "not present in extracted implementation",
+    "peak_rss_gib": 15.914688110351562,
+    "persistence": "native vector save/load; native bitmap/trie serialization with leaf rebinding",
+    "query_threads": 1,
+    "repeats": 3,
+    "requested_search_efs": [
+      100
+    ],
+    "requested_threads": 16,
+    "rnsg": {
+      "ef_max": 200,
+      "knng_k": 128,
+      "range_step": 1500,
+      "trunc_size": 64
+    },
+    "search_efs": [
+      100,
+      200,
+      400
+    ],
+    "seed": 0,
+    "threads": 16,
+    "tiers": [
+      {
+        "M": 16,
+        "ef_construction": 100,
+        "max_rows": 100000
+      },
+      {
+        "M": 32,
+        "ef_construction": 200,
+        "max_rows": 1000000
+      },
+      {
+        "M": 64,
+        "ef_construction": 400,
+        "max_rows": 2147483647
+      }
+    ],
+    "vector_execution": "native exact float32 squared L2",
+    "warmup": 0
+  }
+}

@@ -1,0 +1,10 @@
+path,bytes,sha256
+results/runs/20261129-091704z-bffd539db0f8-wiki-b00/search/triehi.csv,69590,81905adbc7b1b8da920d0b692ebd9b6dc9d6c5b871bd2f4088d9d5c1c829d4e8
+results/runs/20261129-091704z-bffd539db0f8-wiki-b00/search/triehi.csv.build.json,1370,3d4a1bb6567d962d2e762fa5bdaf3da13e45ca512640d7049b793d6af1009d18
+results/runs/20261129-091704z-bffd539db0f8-wiki-b00/index/triehi.index,missing,missing
+results/prepared/wiki-20261129-091704z-bffd539db0f8/base.bin,7953117192,c5ae96d43e072cbbdca3af7015a898a5f8e6339e161f93e6a28ba15a3209c1f1
+results/prepared/wiki-20261129-091704z-bffd539db0f8/queries.bin,1867784,6181d013f4eed5ac6d6766c22c903a091cb84ccee57d87fef6e2e259542f35a7
+results/prepared/wiki-20261129-091704z-bffd539db0f8/workload.json,503936117,6c3e94d320cb7069cf51b408029762dfa1ec83a2c41df58e15287d1958a69f08
+results/prepared/wiki-20261129-091704z-bffd539db0f8/order.u32,7766716,4c429aaa0f7b6b6236914b29efed9a2246101795c6e6a083044eb791a15c412d
+results/prepared/wiki-20261129-091704z-bffd539db0f8/checksums.sha256,missing,missing
+results/admin/20261129-091704z-bffd539db0f8/scopes-wiki-bffd539db0f8.json,48761,6e87179136bc5e2d20b5cef68cc5095fc51ea6445fd1f18ca9840e759869729e

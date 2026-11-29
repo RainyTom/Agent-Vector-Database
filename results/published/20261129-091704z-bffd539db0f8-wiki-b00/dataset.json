@@ -1,0 +1,14 @@
+{
+  "base_source": "/mnt/d/2026040404-yiming/2026-11-vector-database/datasets/WIKI-Dir/dbpedia_dir_2m_corpus_vectors.fvecs",
+  "dim": 1024,
+  "directories": 468031,
+  "gt_threads": 16,
+  "k": 10,
+  "metric": "squared_l2",
+  "normalized": true,
+  "queries": 456,
+  "query_source": "/mnt/d/2026040404-yiming/2026-11-vector-database/datasets/WIKI-Dir/dbpedia_dir_2m_query_vectors.fvecs",
+  "rows": 1941679,
+  "scope_rows": 544,
+  "scope_source": "explicit_scopes"
+}
