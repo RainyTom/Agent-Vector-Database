@@ -14,3 +14,6 @@
 /README.md text eol=lf
 /.gitignore text eol=lf
 /.gitattributes text eol=lf
+
+# Published checksums refer to exact artifact bytes on every platform.
+/results/published/** -text

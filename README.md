@@ -12,7 +12,7 @@
 |`codes/RNSG`|作者仓库 `fallleaves01/R-NSG`，固定 revision 见 `source.json`；运行作者 `rnsg-new`|
 |`codes/common`|C++ 数据准备、GT、评测、汇总与运行入口，不实现替代 ANN 算法|
 |`codes/third_party`|原始依赖与带 SHA256 的下载配置|
-|`results`|准备后的数据、索引、原始输出、日志与汇总；生成产物不入库|
+|`results`|准备后的数据、索引、原始输出、日志与汇总；原始产物不入库，发布证据只允许 `results/published/<run_id>/` 的指定文件|
 |`code`|原有 OpenViking 来源快照，只读保留；不作为当前实验入口|
 
 OpenViking 核心位置：`codes/TrieHI/src/index/detail/scalar/bitmap_holder/{dir_index,bitmap}.{h,cpp}` 与 `codes/TrieHI/src/index/detail/vector/common/bruteforce.h`。两份 `source-manifest.json` 记录每个提取文件的原路径和 SHA256。现有 `code/` 的 OpenViking upstream revision **未验证**；不要把主仓库 commit 当作 OpenViking 的版本号。
@@ -55,3 +55,7 @@ bash codes/common/run.sh results/prepared/wiki runs/wiki
 - 原作者随机源保留；共同的 `seed` 记录不代表已经控制作者内部 RNG。作者 CLI 生命周期与 warmup 行为也保留，不据此宣称完成严格的跨方法性能公平性验证。
 
 `native_smoke` 只检查小型合成数据上的原生调用、空/短范围、持久化重载和根目录输出路径；不启动 WIKI-Dir 全量实验。
+
+## 服务器交接
+
+按 [服务器实验协议](codes/common/server-plan.md) 锁定提交、核验数据、分阶段执行并提交结果；固定配置为 [server.json](codes/common/configs/server.json)。服务器协议与通用 `run.sh` 的阶段/线程控制不同，以协议内命令为准。

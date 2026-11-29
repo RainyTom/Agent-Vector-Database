@@ -10,6 +10,26 @@ build/
 *.exe
 *.o
 
-# Generated datasets, native indexes, logs, curves and smoke fixtures stay local.
-/results/
+# Raw runtime artifacts stay local. Only the server protocol's evidence files
+# directly beneath results/published/<run_id>/ may be versioned.
+/results/*
+!/results/published/
+/results/published/*
+!/results/published/*/
+/results/published/*/*
+!/results/published/*/manifest.json
+!/results/published/*/config.json
+!/results/published/*/dataset.json
+!/results/published/*/environment.txt
+!/results/published/*/commands.log
+!/results/published/*/resources.txt
+!/results/published/*/build-metrics.json
+!/results/published/*/summary.csv
+!/results/published/*/all-scopes-summary.csv
+!/results/published/*/triehi.csv.gz
+!/results/published/*/irangegraph.csv.gz
+!/results/published/*/rnsg.csv.gz
+!/results/published/*/artifacts.csv
+!/results/published/*/checksums.sha256
+!/results/published/*/report.md
 /datasets/
