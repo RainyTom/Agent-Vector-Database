@@ -1,0 +1,23 @@
+	Command being timed: "./buildindex --data_path /mnt/d/2026040404-yiming/2026-11-vector-database/exp2-run/exp2/irangegraph/data.bin --index_file /mnt/d/2026040404-yiming/2026-11-vector-database/exp2-run/exp2/irangegraph/index.bin --M 16 --ef_construction 200 --threads 16"
+	User time (seconds): 50470.46
+	System time (seconds): 503.24
+	Percent of CPU this job got: 611%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:18:54
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 14796648
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 9531697
+	Voluntary context switches: 1937293
+	Involuntary context switches: 2657877
+	Swaps: 0
+	File system inputs: 15533434
+	File system outputs: 0
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

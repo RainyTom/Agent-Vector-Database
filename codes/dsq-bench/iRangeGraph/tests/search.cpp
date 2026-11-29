@@ -60,13 +60,25 @@ int main(int argc, char **argv)
     iRangeGraph::DataLoader storage;
     storage.query_K = query_K;
     storage.LoadQuery(paths["query_vector"]);
-    // If it is the first run, Generate shall be called; otherwise, Generate can be skipped
-    Generate(storage);
+    // exp2 patch: generate only when the prefix has NO range file at all
+    // (0..9 / 17). A per-suffix check would regenerate for per-depth prefixes
+    // that legitimately contain only 0.bin or only 17.bin, overwriting the
+    // user-provided ranges and self-computed GT with random ranges + L2 GT.
+    bool have_range = false;
+    for (int i = 0; i <= 9 && !have_range; i++)
+        have_range = std::filesystem::exists(
+            paths["range_saveprefix"] + std::to_string(i) + ".bin");
+    have_range = have_range || std::filesystem::exists(
+        paths["range_saveprefix"] + "17.bin");
+    if (!have_range)
+        Generate(storage);
     storage.LoadQueryRange(paths["range_saveprefix"]);
     storage.LoadGroundtruth(paths["groundtruth_saveprefix"]);
 
     iRangeGraph::iRangeGraph_Search<float> index(paths["data_vector"], paths["index"], &storage, M);
     // searchefs can be adjusted
-    std::vector<int> SearchEF = {400, 200, 100, 50, 20, 10};
+    // exp2: base grid {400,200,100,50,20,10} plus 800/1600 to check whether the
+    // low recall at ef=400 is parameter-bound or graph-quality-bound.
+    std::vector<int> SearchEF = {1600, 800, 400, 200, 100, 50, 20, 10};
     index.search(SearchEF, paths["result_saveprefix"], M);
 }

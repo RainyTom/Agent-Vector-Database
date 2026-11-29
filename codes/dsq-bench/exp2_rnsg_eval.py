@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-R = Path(r"C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database")
+R = Path("/mnt/d/2026040404-yiming/2026-11-vector-database/exp2-run")
 sys.path.insert(0, str(R / "code" / "rnsg-py"))
 sys.path.insert(0, str(R / "scripts"))
 

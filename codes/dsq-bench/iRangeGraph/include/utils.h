@@ -110,7 +110,7 @@ namespace iRangeGraph
                 std::string filename = fileprefix + std::to_string(suffix) + ".bin";
                 std::ifstream infile(filename, std::ios::in | std::ios::binary);
                 if (!infile.is_open())
-                    throw Exception("cannot open " + filename);
+                    continue;  // exp2 patch: only the suffixes we provide
                 for (int i = 0; i < query_nb; i++)
                 {
                     int ql, qr;

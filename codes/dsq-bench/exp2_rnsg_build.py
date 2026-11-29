@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "code"))
 
 from rnsg_py import build_knng, _prune_numba, read_bin  # noqa: E402
 
-R = Path(r"C:/Users/24809/PersonalWorkspace/ScholarWorkspace/agent-memory-system-with-vector-database")
+R = Path("/mnt/d/2026040404-yiming/2026-11-vector-database/exp2-run")
 OUT = R / "exp2" / "rnsg"
 OUT.mkdir(parents=True, exist_ok=True)
 

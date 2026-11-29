@@ -28,21 +28,33 @@ class BruteForceScorer:
     fit an 8GB GPU alongside the app).
     """
 
-    def __init__(self, corpus_path: str | Path, normalize: bool = False):
+    def __init__(self, corpus_path: str | Path, normalize: bool = False,
+                 fmt: str = "fvecs", in_memory: bool = False):
         p = Path(corpus_path)
         from common.io import DIM, RECORD, read_fvecs
 
-        n = p.stat().st_size // RECORD
+        if fmt == "bin":
+            # exp2 .bin: int32 n, int32 dim, then n*dim float32 (no per-row header)
+            n = (p.stat().st_size - 8) // (DIM * 4)
+            mm_bin = lambda: np.memmap(p, dtype=np.float32, mode="r",
+                                       offset=8, shape=(n, DIM))
+        else:
+            n = p.stat().st_size // RECORD
+            mm_bin = lambda: read_fvecs(p)
         self.n = n
         self.dim = DIM
         self.normalize = normalize
         if torch is not None and _DEV == "cuda":
-            mm = read_fvecs(p)
+            mm = mm_bin()
             self.mat = torch.from_numpy(np.asarray(mm)).to(_DEV, dtype=torch.float16)
             del mm
         else:
             self.mat = None  # numpy path scores on demand from memmap
-            self.mm = read_fvecs(p)
+            self.mm = mm_bin()
+            if in_memory:
+                # keep the corpus resident so 456 full-corpus scans stay in RAM
+                self.mm = np.ascontiguousarray(self.mm)
+        self.chunk = 262144  # rows per block in the numpy top-k scan
         self.torch = torch
         self.row_norm = None
         if normalize and self.mat is not None:
@@ -69,13 +81,23 @@ class BruteForceScorer:
                 order = pos.cpu().numpy()
                 return c[order], vals.cpu().numpy()
         q = q.astype(np.float32)
-        scores = self.mm[c] @ q
-        if self.normalize:
-            scores = scores / (np.linalg.norm(self.mm[c], axis=1) * np.linalg.norm(q) + 1e-9)
+        qn = float(np.linalg.norm(q))
         k2 = min(k, c.shape[0])
-        pos = np.argpartition(-scores, k2 - 1)[:k2]
-        order = pos[np.argsort(-scores[pos])]
-        return c[order], scores[order]
+        best_s = np.empty(0, dtype=np.float32)
+        best_i = np.empty(0, dtype=np.int64)
+        for lo in range(0, c.shape[0], self.chunk):
+            blk = c[lo:lo + self.chunk]
+            sub = self.mm[blk]
+            s = (sub @ q).astype(np.float32)
+            if self.normalize:
+                s = s / (np.linalg.norm(sub, axis=1) * qn + 1e-9)
+            kk = min(k2, s.shape[0])
+            take = np.argpartition(-s, kk - 1)[:kk]
+            all_s = np.concatenate([best_s, s[take]])
+            all_i = np.concatenate([best_i, blk[take]])
+            top = np.argsort(-all_s, kind="stable")[:k2]
+            best_s, best_i = all_s[top], all_i[top]
+        return best_i, best_s
 
     def brute_topk_all(self, q: np.ndarray, k: int) -> np.ndarray:
         """Global exact top-k (for our own ground truth)."""
