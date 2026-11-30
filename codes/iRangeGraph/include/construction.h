@@ -1,6 +1,7 @@
 #pragma once
 
 #include <thread>
+#include <omp.h>
 #include <map>
 #include "utils.h"
 #include "searcher.hpp"
@@ -183,7 +184,18 @@ namespace iRangeGraph
             return return_list;
         }
 
-        void process_node(TreeNode *u)
+        // ===== dev-patch: intra-node parallel construction (v1) =====
+        // 语义保持说明：
+        // 1) enterpoint RNG 串行预生成（逐 pid、逐个抽取，与原实现随机流逐位一致）；
+        // 2) 逐 pid 搜索按 4096 一窗并行：窗内互不可见（窗口边界Barrier），
+        //    窗外(所有 < 窗首的 pid) 的 edges 已串行落盘，可见性与串行版仅差窗内粒度；
+        // 3) PruneByHeuristic2(child 层边, 本层结果) 在并行段内完成（child 层边只读）；
+        // 4) 并行段结果经 per-thread buffer 在串行 A2 阶段落盘 edges[pid][depth]，
+        //    消除 vector 并发 realloc 竞态；
+        // 5) reverse 收集保持原串行实现（无距离计算，代价可忽略）；
+        // 6) reverse 剪枝 per-pid 独立，直接 OpenMP 并行，结果与串行逐位一致。
+        // 参数与流程（逐 child 顺序、M/efc、剪枝规则）不变。
+        void process_node(TreeNode *u, int intra)
         {
             if (u->childs.size() == 0)
                 return;
@@ -193,26 +205,59 @@ namespace iRangeGraph
             unsigned seed = std::chrono::system_clock::now().time_since_epoch().count();
             std::default_random_engine e(seed);
 
+            const int T = intra > 1 ? intra : 1;
+
             for (int i = 1; i < u->childs.size(); i++)
             {
                 std::uniform_int_distribution<int> u_start(0, merged_point_num - 1);
                 TreeNode *cur_child = u->childs[i];
-                for (int pid = cur_child->lbound; pid <= cur_child->rbound; pid++)
+                int lo = cur_child->lbound, hi = cur_child->rbound;
+                int npid = hi - lo + 1;
+                int need = std::min(3, merged_point_num);
+
+                // 串行 RNG：与原实现相同的抽取顺序
+                std::vector<std::vector<int>> enters(npid);
+                for (int t = 0; t < npid; t++)
+                    for (int j = 0; j < need; j++)
+                        enters[t].push_back(u_start(e) + u->lbound);
+
+                const int W = npid < 4096 ? npid : 4096;
+                std::vector<int> owner(W, -1);
+                std::vector<std::vector<std::vector<PFI>>> local(T);
+                for (int t = 0; t < T; t++)
+                    local[t].resize(W);
+
+                for (int w0 = lo; w0 <= hi; w0 += W)
                 {
-                    std::vector<int> enterpoints;
-                    for (int i = 0; i < std::min(3, merged_point_num); i++)
+                    int w1 = std::min(w0 + W - 1, hi);
+                    int wn = w1 - w0 + 1;
+                    for (int t = 0; t < T; t++)
+                        std::fill(local[t].begin(), local[t].begin() + wn, std::vector<PFI>());
+
+                    #pragma omp parallel for num_threads(T) schedule(dynamic, 16)
+                    for (int t = 0; t < wn; t++)
                     {
-                        int enterpid = u_start(e) + u->lbound;
-                        enterpoints.emplace_back(enterpid);
+                        int pid = w0 + t;
+                        auto search_result = search_on_incomplete_graph(u, storage->data_points[pid], ef_construction, ef_construction, enters[pid - lo]);
+                        std::vector<PFI> found;
+                        found.reserve(search_result.size());
+                        while (search_result.size())
+                        {
+                            found.emplace_back(search_result.top());
+                            search_result.pop();
+                        }
+                        auto pruned = PruneByHeuristic2(edges[pid][cur_child->depth], found);
+                        int tid = omp_get_thread_num();
+                        local[tid][t] = std::move(pruned);
+                        owner[t] = tid;
                     }
 
-                    auto search_result = search_on_incomplete_graph(u, storage->data_points[pid], ef_construction, ef_construction, enterpoints);
-                    while (search_result.size())
+                    // A2: 串行落盘（无距离计算）
+                    for (int t = 0; t < wn; t++)
                     {
-                        edges[pid][u->depth].emplace_back(search_result.top());
-                        search_result.pop();
+                        int pid = w0 + t;
+                        edges[pid][u->depth] = std::move(local[owner[t]][t]);
                     }
-                    edges[pid][u->depth] = PruneByHeuristic2(edges[pid][cur_child->depth], edges[pid][u->depth]);
                 }
 
                 for (int j = 0; j < merged_point_num; j++)
@@ -233,6 +278,7 @@ namespace iRangeGraph
                     }
                 }
 
+                #pragma omp parallel for num_threads(T) schedule(dynamic, 32)
                 for (int j = 0; j < merged_point_num; j++)
                 {
                     int pid = u->lbound + j;
@@ -255,6 +301,8 @@ namespace iRangeGraph
             {
                 std::cout << "building for layer " << layer << std::endl;
                 std::vector<std::thread> threads;
+                // dev-patch: 每节点内部并行度 = max_threads / 该层节点数（root 层 1 节点 → 全部线程）
+                int intra = std::max(1, (int)max_threads / (int)std::max<size_t>(1, level_nodes[layer].size()));
 
                 for (int i = 0; i < level_nodes[layer].size(); i++)
                 {
@@ -270,7 +318,9 @@ namespace iRangeGraph
                         threads.clear();
                     }
                     TreeNode *u = level_nodes[layer][i];
-                    threads.emplace_back(std::thread(&iRangeGraph_Build<dist_t>::process_node, this, u));
+                    // dev-patch: 叶节点 process_node 直接返回，跳过 ~2M 次线程创建
+                    if (u->childs.size() == 0) continue;
+                    threads.emplace_back(std::thread(&iRangeGraph_Build<dist_t>::process_node, this, u, intra));
                 }
                 for (auto &thread : threads)
                 {

@@ -1,0 +1,75 @@
+=== Single build ===
+	Command being timed: "build/dsq_irg_mp --data results/arxiv-multipath/Single/base.bin --workload results/arxiv-multipath/Single/workload.json --index results/arxiv-multipath/Single/irangegraph.index --mode build --arm Single --M 64 --ef-construction 400 --threads 16"
+	User time (seconds): 52141.05
+	System time (seconds): 187.07
+	Percent of CPU this job got: 361%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 4:00:57
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 30512516
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 11789095
+	Voluntary context switches: 1102944
+	Involuntary context switches: 8875500
+	Swaps: 0
+	File system inputs: 22108360
+	File system outputs: 11203256
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== Single search ===
+	Command being timed: "/home/daihua/work/agent-vector-database/build/dsq_irg_mp --mode search --arm Single --data /home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/base.bin --queries /home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/queries.bin --workload /home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/workload.json --index /home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/irangegraph.index --output /home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/search.csv --M 64 --threads 1 --k 10 --Ns 10,20,30,50 --efs 100,200,400 --repeat 4"
+	User time (seconds): 190.72
+	System time (seconds): 22.19
+	Percent of CPU this job got: 96%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:40.83
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 27659728
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 6963577
+	Voluntary context switches: 790
+	Involuntary context switches: 776
+	Swaps: 0
+	File system inputs: 33319760
+	File system outputs: 17696
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+
+=== Multi terminated ===
+Command terminated by signal 15
+	Command being timed: "build/dsq_irg_mp --data results/arxiv-multipath/Multi/base.bin --workload results/arxiv-multipath/Multi/workload.json --index results/arxiv-multipath/Multi/irangegraph.index --mode build --arm Multi --M 64 --ef-construction 400 --threads 16"
+	User time (seconds): 11449.76
+	System time (seconds): 273.02
+	Percent of CPU this job got: 175%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:51:17
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 47019996
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 2
+	Minor (reclaiming a frame) page faults: 20348077
+	Voluntary context switches: 1919229
+	Involuntary context switches: 3005641
+	Swaps: 0
+	File system inputs: 45665736
+	File system outputs: 104
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0

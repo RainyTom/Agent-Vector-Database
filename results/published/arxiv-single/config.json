@@ -1,0 +1,31 @@
+{
+  "M": 64,
+  "ef_construction": 400,
+  "build_threads": 16,
+  "search_threads": 1,
+  "k": 10,
+  "Ns": [
+    10,
+    20,
+    30,
+    50
+  ],
+  "efs": [
+    100,
+    200,
+    400
+  ],
+  "warmup_repeat": 0,
+  "measured_repeats": [
+    1,
+    2,
+    3
+  ],
+  "binding": "SHA256(arxiv-single:<id>), first digest byte modulo category count",
+  "metric": "squared_l2",
+  "normalized": true,
+  "qps": "1000 / mean(total_ms)",
+  "total_ms": "filter + search + truncation/dedup + recall hit counting; excludes load and CSV output",
+  "nonrecursive_subset": "summary.csv contains both all and nonempty subsets",
+  "multi_status": "terminated, no search results"
+}

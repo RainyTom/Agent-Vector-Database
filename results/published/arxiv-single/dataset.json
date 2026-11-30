@@ -1,0 +1,13 @@
+{
+ "arm": "Single",
+ "rows": 2763543,
+ "unique_items": 2763543,
+ "dim": 1024,
+ "queries": 1000,
+ "metric": "squared_l2",
+ "normalized": true,
+ "k": 10,
+ "scope_source": "explicit_scopes",
+ "dirs": 167,
+ "control_rows": 0
+}

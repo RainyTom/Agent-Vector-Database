@@ -10,7 +10,7 @@
     "LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
     "README.md": "d8c1b880e4c4dbead4b580c46ec41a1a464e43c2",
     "include/bruteforce.h": "3ef1f2d4f0038f7cfff70049764fbb8af4b81d0c",
-    "include/construction.h": "a74c60c57d84285e9cfe0c04248d16bb9d88050e",
+    "include/construction.h": "4d7e463b7388c906ff120deb1ab94fb71f523bd1",
     "include/hnswalg.h": "4ff9035ab66d791862d8188ba1b4db5114002c32",
     "include/hnswlib.h": "47e5b6af756e2109800e28190d41116897c4628a",
     "include/iRG_search.h": "b54ef7161809e0a159bf81c5391843747ddd6813",
@@ -27,8 +27,15 @@
     "tests/search.cpp": "ae06682522695c6a310ee7a010a13a8c0e768092",
     "tests/search_multi.cpp": "48845f126e7753619ef8714ef5266a73a0eb74c9"
   },
-  "algorithm_modifications": false,
+  "algorithm_modifications": true,
+  "local_modifications": {
+    "include/construction.h": {
+      "upstream_git_blob": "a74c60c57d84285e9cfe0c04248d16bb9d88050e",
+      "description": "Experimental windowed intra-node parallel construction (4096 rows), parallel reverse pruning and skipped leaf threads. Window-delayed edge publication changes graph visibility; equivalence to upstream is not established. RNG remains clock-seeded."
+    }
+  },
   "local_additions": [
-    "source.json"
+    "source.json",
+    "multipath_bench.cpp"
   ]
 }

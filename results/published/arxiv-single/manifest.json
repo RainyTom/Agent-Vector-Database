@@ -1,0 +1,73 @@
+{
+  "command": [
+    "/home/daihua/work/agent-vector-database/build/dsq_irg_mp",
+    "--mode",
+    "search",
+    "--arm",
+    "Single",
+    "--data",
+    "/home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/base.bin",
+    "--queries",
+    "/home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/queries.bin",
+    "--workload",
+    "/home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/workload.json",
+    "--index",
+    "/home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/irangegraph.index",
+    "--output",
+    "/home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/search.csv",
+    "--M",
+    "64",
+    "--threads",
+    "1",
+    "--k",
+    "10",
+    "--Ns",
+    "10,20,30,50",
+    "--efs",
+    "100,200,400",
+    "--repeat",
+    "4"
+  ],
+  "start_utc": "2026-11-30T04:52:27Z",
+  "warmup_repeat": 0,
+  "measured_repeats": [
+    1,
+    2,
+    3
+  ],
+  "binary_sha256": "faada7475e72af0852c62dbec71d089780ac529ea5f0ac48c4615f187629ddd8",
+  "workload_sha256": "04153086a6417d2b9f1cf143699a9a10d38b00092f989ac5092b7c46971185b6",
+  "thread_env": {
+    "OMP_NUM_THREADS": "1",
+    "OMP_DYNAMIC": "FALSE",
+    "OPENBLAS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "paused_multi_pids": [
+    796791
+  ],
+  "exit_code": 0,
+  "end_utc": "2026-11-30T04:56:08Z",
+  "multi_resumed": [
+    796791
+  ],
+  "evidence_tier": "pilot",
+  "source_sha256": {
+    "codes/common/CMakeLists.txt": "58d30d260d66860e0b5a9d65f20ec5248f0a475dc150048ee045ad9a2438e106",
+    "codes/iRangeGraph/include/construction.h": "32dd08efb970764e717c1bc9af081bb6bf0c40dd73cfd106f436699d3cb4a6ab",
+    "codes/iRangeGraph/multipath_bench.cpp": "ce3f899caf39f0c3cd7a0ed64621d16c701d3e519289cd73e9d3aced92d48acc",
+    "exp2-run/arxiv-multipath-prep.py": "51ad552ae51fe71aaf821fd6c55d2843737d3fd24b0c1c5844cae20d67bc2874",
+    "exp2-run/build-single-mp.sh": "67779ef22c44ddeb2584ce7ff28319ae154799214dcf7f56e81a96debb16f48b",
+    "exp2-run/build-multi-mp.sh": "f7983cc06ab969dd64a07412c64cbe90b109cf2353f85ffec500409ac10652f6",
+    "exp2-run/dag-intervals.py": "481044779cee1228b1d0d17760bd1ba4d5ce7175ce191516d44423031759aad4"
+  },
+  "implementation": "iRangeGraph experimental windowed parallel construction; not unchanged upstream",
+  "recursive_rows": 1008,
+  "nonrecursive_rows": 1000,
+  "extra_recursive_root_scopes": 8,
+  "nonrecursive_empty_scopes": 521,
+  "total_csv_rows": 96384,
+  "measured_csv_rows": 72288,
+  "control_flag_caveat": "Eight extra qid=0 top-level queries have control=false in prepared workload; included in recursive aggregates.",
+  "rng": "Clock-seeded upstream construction RNG, not deterministic; no claim of seed-controlled graph reproduction."
+}

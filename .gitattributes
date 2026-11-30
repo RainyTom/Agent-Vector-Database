@@ -14,6 +14,8 @@
 /README.md text eol=lf
 /.gitignore text eol=lf
 /.gitattributes text eol=lf
+/exp2-run/*.sh text eol=lf
+/exp2-run/*.py text eol=lf
 
 # Published checksums refer to exact artifact bytes on every platform.
 /results/published/** -text

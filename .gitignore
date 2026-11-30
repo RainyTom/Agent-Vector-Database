@@ -32,4 +32,6 @@ build/
 !/results/published/*/artifacts.csv
 !/results/published/*/checksums.sha256
 !/results/published/*/report.md
+!/results/published/*/recursive-item-intervals.npz
+!/results/published/*/directory-order.json
 /datasets/

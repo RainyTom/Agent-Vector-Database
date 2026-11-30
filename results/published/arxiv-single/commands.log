@@ -1,0 +1,7 @@
+[2026-11-29T17:55:17Z] start Single build (M=64 efc=400 threads=16)
+[2026-11-29T21:56:14Z] exit=0 arm=Single build
+2026-11-30T04:52:27Z Single search ["/home/daihua/work/agent-vector-database/build/dsq_irg_mp", "--mode", "search", "--arm", "Single", "--data", "/home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/base.bin", "--queries", "/home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/queries.bin", "--workload", "/home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/workload.json", "--index", "/home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/irangegraph.index", "--output", "/home/daihua/work/agent-vector-database/results/arxiv-multipath/Single/search.csv", "--M", "64", "--threads", "1", "--k", "10", "--Ns", "10,20,30,50", "--efs", "100,200,400", "--repeat", "4"]
+
+# Multi termination
+[2026-11-30T03:13:51Z] start Multi build (M=64 efc=400 threads=16)
+[2026-11-30T05:05:08Z] exit=143 arm=Multi build

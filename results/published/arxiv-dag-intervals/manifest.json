@@ -1,0 +1,193 @@
+{
+  "command": [
+    "/mnt/d/2026040404-yiming/2026-11-vector-database/exp2-run/dag-intervals.py",
+    "--metadata",
+    "/mnt/d/2026040404-yiming/2026-11-vector-database/datasets/ARXIV-Dir/arxiv_corpus_metadata.json",
+    "--constraints",
+    "/mnt/d/2026040404-yiming/2026-11-vector-database/datasets/ARXIV-Dir/arxiv_category_query_constraint.json",
+    "--output",
+    "/home/daihua/work/agent-vector-database/results/arxiv-dag-intervals"
+  ],
+  "metadata_sha256": "93a4e0db140c82a2e154274d7b80bf4e95ade0152d79a63424e02ff3b3874a0f",
+  "numpy_version": "2.5.4",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "graph": "full-path directory tree plus shared unique item leaves",
+  "traversal": "directory children lexicographic; direct items ascending id before child directories; each item emitted on first visit",
+  "intervals": "zero-based inclusive maximal consecutive runs; exact, no false positives",
+  "directory_nodes_including_root": 168,
+  "directory_edges": 167,
+  "multi_parent_directory_nodes": 0,
+  "unique_items": 2763543,
+  "unique_bindings": 5707987,
+  "multi_category_items": 1721822,
+  "directory_only_mean_intervals": 1.0,
+  "item_intervals_excluding_root": {
+    "n": 167,
+    "mean": 15015.604790419162,
+    "median": 7913.0,
+    "p95": 59419.499999999985,
+    "min": 1,
+    "max": 104916,
+    "sum": 2507606
+  },
+  "item_intervals_including_root": {
+    "n": 168,
+    "mean": 14926.232142857143,
+    "median": 7873.0,
+    "p95": 59342.75000000001,
+    "min": 1,
+    "max": 104916,
+    "sum": 2507607
+  },
+  "top_level_item_intervals": {
+    "n": 8,
+    "mean": 33564.25,
+    "median": 36309.5,
+    "p95": 67540.54999999999,
+    "min": 1,
+    "max": 72492,
+    "sum": 268514
+  },
+  "leaf_directory_item_intervals": {
+    "n": 155,
+    "mean": 13483.522580645162,
+    "median": 7538.0,
+    "p95": 48525.49999999999,
+    "min": 1,
+    "max": 80774,
+    "sum": 2089946
+  },
+  "query_weighted_item_intervals": {
+    "n": 1000,
+    "mean": 40260.389,
+    "median": 44122.0,
+    "p95": 74273.0,
+    "min": 1,
+    "max": 104916,
+    "sum": 40260389
+  },
+  "one_interval_directories_excluding_root": 2,
+  "exact_membership_checks_passed": 168,
+  "top_ten": [
+    {
+      "path": "/Physics/physics/",
+      "level": 2,
+      "child_dirs": 22,
+      "reachable_dirs": 23,
+      "directory_interval_l": 116,
+      "directory_interval_r": 138,
+      "directory_interval_count": 1,
+      "reachable_items": 281370,
+      "item_interval_count": 104916,
+      "mean_items_per_interval": 2.681859773533112
+    },
+    {
+      "path": "/ComputerScience/cs.LG/",
+      "level": 2,
+      "child_dirs": 0,
+      "reachable_dirs": 1,
+      "directory_interval_l": 24,
+      "directory_interval_r": 24,
+      "directory_interval_count": 1,
+      "reachable_items": 224313,
+      "item_interval_count": 80774,
+      "mean_items_per_interval": 2.7770445935573327
+    },
+    {
+      "path": "/Physics/hep-th/",
+      "level": 2,
+      "child_dirs": 0,
+      "reachable_dirs": 1,
+      "directory_interval_l": 106,
+      "directory_interval_r": 106,
+      "directory_interval_count": 1,
+      "reachable_items": 171576,
+      "item_interval_count": 74273,
+      "mean_items_per_interval": 2.310072300836105
+    },
+    {
+      "path": "/Physics/quant-ph/",
+      "level": 2,
+      "child_dirs": 0,
+      "reachable_dirs": 1,
+      "directory_interval_l": 139,
+      "directory_interval_r": 139,
+      "directory_interval_count": 1,
+      "reachable_items": 163498,
+      "item_interval_count": 74100,
+      "mean_items_per_interval": 2.2064507422402158
+    },
+    {
+      "path": "/Physics/",
+      "level": 1,
+      "child_dirs": 13,
+      "reachable_dirs": 56,
+      "directory_interval_l": 84,
+      "directory_interval_r": 139,
+      "directory_interval_count": 1,
+      "reachable_items": 1473670,
+      "item_interval_count": 72492,
+      "mean_items_per_interval": 20.328725928378304
+    },
+    {
+      "path": "/Physics/cond-mat/cond-mat.mtrl-sci/",
+      "level": 3,
+      "child_dirs": 0,
+      "reachable_dirs": 1,
+      "directory_interval_l": 95,
+      "directory_interval_r": 95,
+      "directory_interval_count": 1,
+      "reachable_items": 100714,
+      "item_interval_count": 70432,
+      "mean_items_per_interval": 1.4299466151749205
+    },
+    {
+      "path": "/Physics/cond-mat/cond-mat.mes-hall/",
+      "level": 3,
+      "child_dirs": 0,
+      "reachable_dirs": 1,
+      "directory_interval_l": 94,
+      "directory_interval_r": 94,
+      "directory_interval_count": 1,
+      "reachable_items": 96137,
+      "item_interval_count": 69785,
+      "mean_items_per_interval": 1.37761696639679
+    },
+    {
+      "path": "/Physics/cond-mat/cond-mat.stat-mech/",
+      "level": 3,
+      "child_dirs": 0,
+      "reachable_dirs": 1,
+      "directory_interval_l": 99,
+      "directory_interval_r": 99,
+      "directory_interval_count": 1,
+      "reachable_items": 77410,
+      "item_interval_count": 62299,
+      "mean_items_per_interval": 1.2425560602898922
+    },
+    {
+      "path": "/Physics/cond-mat/cond-mat.str-el/",
+      "level": 3,
+      "child_dirs": 0,
+      "reachable_dirs": 1,
+      "directory_interval_l": 100,
+      "directory_interval_r": 100,
+      "directory_interval_count": 1,
+      "reachable_items": 78335,
+      "item_interval_count": 59880,
+      "mean_items_per_interval": 1.3081997327989312
+    },
+    {
+      "path": "/Statistics/",
+      "level": 1,
+      "child_dirs": 6,
+      "reachable_dirs": 7,
+      "directory_interval_l": 161,
+      "directory_interval_r": 167,
+      "directory_interval_count": 1,
+      "reachable_items": 132993,
+      "item_interval_count": 58345,
+      "mean_items_per_interval": 2.2794241151769645
+    }
+  ]
+}
